@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explorador Interactiu de Dedicació · GIC (Set – Des 2026 · V5)</title>
+<style>
+  :root {
+    --bg: #F1F5F9;
+    --surface: #FFFFFF;
+    --surface-alt: #F8FAFC;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --text: #0F172A;
+    --text-muted: #475569;
+    --text-light: #64748B;
+    --primary: #1B4965;
+    --primary-light: #E0F2FE;
+    --accent: #2B7A78;
+    --warn: #D97706;
+    --warn-bg: #FFFBEB;
+
+    /* Unit & Block Colors */
+    --c-gic: #1B4965;
+    --c-usis: #2A9D8F;
+    --c-uid: #E76F51;
+    --c-ccd: #457B9D;
+    --c-um: #6D597A;
+    --c-pt: #0284C7;
+    --c-sind: #D97706;
+    --c-pend: #94A3B8;
+
+    --c-pu-op: #1B4965;
+    --c-pu-gest: #60A5FA;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  /* Top Hero Header */
+  header {
+    background: linear-gradient(135deg, #0F2942 0%, #1B4965 65%, #23648A 100%);
+    color: #fff;
+    padding: 24px 32px 20px 32px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+  }
+  .header-top {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  header h1 {
+    margin: 0 0 6px 0;
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  header p {
+    margin: 0;
+    color: #CBE4F9;
+    font-size: 0.92rem;
+  }
+  .badge-v5 {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Main container */
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 24px 48px 24px;
+  }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .kpi-card.pt { border-top-color: var(--c-pt); }
+  .kpi-card.pu { border-top-color: var(--c-gic); }
+  .kpi-card.cross { border-top-color: var(--c-usis); }
+  .kpi-label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--text-light);
+    letter-spacing: 0.03em;
+  }
+  .kpi-val {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 4px 0 2px 0;
+  }
+  .kpi-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* Filter & Navigation Bar */
+  .nav-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 8px;
+    z-index: 50;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    padding: 8px 14px;
+    border-radius: 7px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn:hover {
+    background: #E2E8F0;
+    color: var(--text);
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .tab-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    background: rgba(255,255,255,0.2);
+  }
+  .tab-btn:not(.active) .tab-num {
+    background: #CBD5E1;
+    color: #1E293B;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  select, input[type="text"] {
+    padding: 7px 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    background: #fff;
+    color: var(--text);
+  }
+  label.toggle-lbl {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  /* Sections */
+  .section-panel { display: none; }
+  .section-panel.active { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .card h2 {
+    margin: 0 0 6px 0;
+    font-size: 1.15rem;
+    color: var(--primary);
+  }
+  .card-desc {
+    margin: 0 0 16px 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  /* Insights Strip */
+  .insights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .insight-box {
+    background: #F8FAFC;
+    border-left: 4px solid var(--primary);
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 11px 14px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+  }
+  .insight-box strong { color: var(--primary); }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  /* Stacked Bar Rows */
+  .bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 210px 1fr 95px;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    transition: background 0.12s;
+  }
+  .bar-row:hover { background: #F8FAFC; }
+  .person-info {
+    display: flex;
+    flex-direction: column;
+  }
+  .person-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .person-name:hover { color: var(--c-pt); text-decoration: underline; }
+  .person-meta {
+    font-size: 0.75rem;
+    color: var(--text-light);
+  }
+  .stacked-track {
+    width: 100%;
+    height: 26px;
+    background: #E2E8F0;
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    position: relative;
+  }
+  .seg {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: opacity 0.15s;
+    border-right: 1px solid rgba(255,255,255,0.25);
+  }
+  .seg:hover { opacity: 0.88; }
+  .bar-total {
+    text-align: right;
+    font-weight: 700;
+    font-size: 0.88rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+  }
+  th {
+    background: #1B4965;
+    color: #fff;
+    text-align: left;
+    padding: 9px 10px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }
+  th:hover { background: #14384E; }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  tr:nth-child(even) td { background: #F8FAFC; }
+  tr:hover td { background: #EFF6FF; }
+  tr.total-row td {
+    background: #E2E8F0;
+    font-weight: 700;
+    border-top: 2px solid var(--primary);
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  .pill-unit { background: #E0F2FE; color: #0369A1; }
+  .pill-pu { background: #DBEAFE; color: #1E40AF; }
+  .pill-pt { background: #CCFBF1; color: #0F766E; }
+  .pill-sind { background: #FEF3C7; color: #92400E; }
+  .pill-pend { background: #F1F5F9; color: #475569; }
+
+  /* Two-column layout for Project Explorer */
+  .split-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 920px) {
+    .split-grid { grid-template-columns: 1fr; }
+    .bar-row { grid-template-columns: 150px 1fr 75px; }
+  }
+  .person-list-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .person-item {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.12s;
+  }
+  .person-item:last-child { border-bottom: none; }
+  .person-item:hover { background: #F8FAFC; }
+  .person-item.selected {
+    background: #EFF6FF;
+    border-left: 4px solid var(--primary);
+  }
+  .code-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8rem;
+    background: #F1F5F9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid #CBD5E1;
+    color: #0F172A;
+    font-weight: 600;
+  }
+  .sample-list {
+    margin: 4px 0 0 0;
+    padding-left: 16px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .warn-banner {
+    background: var(--warn-bg);
+    border: 1px solid #FDE68A;
+    border-left: 4px solid var(--warn);
+    color: #78350F;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.83rem;
+    margin-top: 14px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <h1>Explorador Interactiu de Dedicació · Gabinet d'Innovació i Comunitat (GIC)</h1>
+      <p>Anàlisi multinivell per persona: <strong>1. Unitats de destí</strong> &rarr; <strong>2. Projectes i processos concrets</strong> &rarr; <strong>3. Balanç PU vs PT</strong></p>
+    </div>
+    <div class="badge-v5">Model V5 Definitiu · Set – Des 2026</div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- KPI STRIP -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Hores Imputables (15/17)</div>
+      <div class="kpi-val">2.892,75 h</div>
+      <div class="kpi-sub">2.659 cites classificades al 98,2%</div>
+    </div>
+    <div class="kpi-card pu">
+      <div class="kpi-label">Processos d'Unitat (PU)</div>
+      <div class="kpi-val">2.252,30 h <span style="font-size:0.95rem;font-weight:600;color:#475569;">(77,9%)</span></div>
+      <div class="kpi-sub">Operatiu: 1.253,83 h · Gestió: 998,47 h</div>
+    </div>
+    <div class="kpi-card pt">
+      <div class="kpi-label">Projectes Transversals (PT)</div>
+      <div class="kpi-val">451,78 h <span style="font-size:0.95rem;font-weight:600;color:#475569;">(15,6%)</span></div>
+      <div class="kpi-sub">13 projectes compartits entre unitats</div>
+    </div>
+    <div class="kpi-card cross">
+      <div class="kpi-label">Treball Inter-Unitats</div>
+      <div class="kpi-val">878,61 h <span style="font-size:0.95rem;font-weight:600;color:#475569;">(30,4%)</span></div>
+      <div class="kpi-sub">Hores de personal GIC en unitats sectorials</div>
+    </div>
+  </div>
+
+  <!-- STICKY NAVIGATION & GLOBAL FILTERS -->
+  <div class="nav-bar">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tab-unitats', this)">
+        <span class="tab-num">1</span> Dedicació per Persona &rarr; Unitats
+      </button>
+      <button class="tab-btn" onclick="switchTab('tab-projectes', this)">
+        <span class="tab-num">2</span> Dedicació per Persona &rarr; Projectes
+      </button>
+      <button class="tab-btn" onclick="switchTab('tab-pu-pt', this)">
+        <span class="tab-num">3</span> Balanç per Persona &rarr; PU vs PT
+      </button>
+      <button class="tab-btn" onclick="switchTab('tab-cataleg', this)">
+        <span class="tab-num">4</span> Catàleg Global de Projectes
+      </button>
+    </div>
+
+    <div class="filters">
+      <select id="filter-unit" onchange="renderAll()">
+        <option value="ALL">Totes les unitats d'adscripció</option>
+        <option value="GIC">Unitat base: GIC (9 persones)</option>
+        <option value="UID">Unitat base: UID (2 persones)</option>
+        <option value="CCD">Unitat base: CCD (2 persones)</option>
+        <option value="UM">Unitat base: UM (1 persona)</option>
+      </select>
+      <label class="toggle-lbl">
+        <input type="checkbox" id="toggle-pct" onchange="renderAll()"> Mostrar % relatiu
+      </label>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 1: DEDICACIÓ DE CADA PERSONA A LES UNITATS            -->
+  <!-- ========================================================= -->
+  <div id="tab-unitats" class="section-panel active">
+    <div class="insights-grid">
+      <div class="insight-box">
+        <strong>El GIC transversal actua com a motor operatiu de les unitats:</strong> El personal adscrit a <code>GIC</code> dedica <strong>617,38 h a USIS</strong>, <strong>108,41 h a CCD</strong> i <strong>95,60 h a UID</strong> (830,64 h en unitats sectorials, més que les 607,02 h a GIC propi).
+      </div>
+      <div class="insight-box">
+        <strong>Especialització vs Polivalència:</strong> Mentre <strong>Pere Losantos</strong> (98% USIS), <strong>Pol Sabaté</strong> (98% USIS) i <strong>Jèssica Ahaik</strong> (85% UM) tenen una dedicació altament focalitzada, <strong>Dídac Ferrer</strong> i <strong>Estefania Pérez</strong> reparteixen agenda entre 5–6 àmbits.
+      </div>
+      <div class="insight-box">
+        <strong>Clic sobre qualsevol persona:</strong> Fes clic al nom d'una persona per saltar directament al detall de tots els seus projectes i activitats concretes a la pestanya 2.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>1A. Distribució de les hores de cada persona per Unitat de Destí</h2>
+      <p class="card-desc">Mostra a quina unitat funcional (o bloc transversal) va a parar realment el temps de cada persona, independentment de la seva unitat orgànica d'adscripció.</p>
+
+      <div class="legend">
+        <div class="legend-item"><span class="dot" style="background:var(--c-gic)"></span>GIC (Transversal)</div>
+        <div class="legend-item"><span class="dot" style="background:var(--c-usis)"></span>USIS</div>
+        <div class="legend-item"><span class="dot" style="background:var(--c-uid)"></span>UID</div>
+        <div class="legend-item"><span class="dot" style="background:var(--c-ccd)"></span>CCD</div>
+        <div class="legend-item"><span class="dot" style="background:var(--c-um)"></span>UM</div>
+        <div class="legend-item"><span class="dot" style="background:var(--c-pt)"></span>Projectes Transversals (PT)</div>
+        <div class="legend-item"><span class="dot" style="background:var(--c-sind)"></span>Sindical i Formació</div>
+        <div class="legend-item"><span class="dot" style="background:var(--c-pend)"></span>Pendent</div>
+      </div>
+
+      <div id="chart-person-units" class="bar-list"></div>
+    </div>
+
+    <div class="card">
+      <h2>1B. Matriu Numèrica: Dedicació per Persona i Unitat de Destí</h2>
+      <p class="card-desc">Fes clic a qualsevol capçalera de columna per ordenar la taula. Prem sobre un nom per inspeccionar els seus projectes.</p>
+      <div class="table-wrap">
+        <table id="table-person-units">
+          <thead>
+            <tr>
+              <th onclick="sortUnitTable('persona')">Persona &#8693;</th>
+              <th onclick="sortUnitTable('unitat_base')">Base &#8693;</th>
+              <th class="num" onclick="sortUnitTable('GIC (Transversal)')">GIC Transv. &#8693;</th>
+              <th class="num" onclick="sortUnitTable('USIS')">USIS &#8693;</th>
+              <th class="num" onclick="sortUnitTable('UID')">UID &#8693;</th>
+              <th class="num" onclick="sortUnitTable('CCD')">CCD &#8693;</th>
+              <th class="num" onclick="sortUnitTable('UM')">UM &#8693;</th>
+              <th class="num" onclick="sortUnitTable('Projectes Transversals (PT)')">PT &#8693;</th>
+              <th class="num" onclick="sortUnitTable('Sindical i Formació')">Sind./Form. &#8693;</th>
+              <th class="num" onclick="sortUnitTable('Pendent de classificar')">Pendent &#8693;</th>
+              <th class="num" onclick="sortUnitTable('total_imputable')">Total Imp. &#8693;</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-person-units"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 2: DEDICACIÓ DE CADA PERSONA A PROJECTES I PROCESSOS  -->
+  <!-- ========================================================= -->
+  <div id="tab-projectes" class="section-panel">
+    <div class="card">
+      <h2>2. Explorador Individual de Projectes i Processos per Persona</h2>
+      <p class="card-desc">Selecciona una persona a l'esquerra per veure tots els seus projectes i processos ordenats per dedicació, amb el desglossament de bloc (<code>PU</code>/<code>PT</code>), unitat i els esdeveniments reals més freqüents.</p>
+
+      <div class="split-grid">
+        <div>
+          <input type="text" id="search-person" placeholder="Cercar persona..." onkeyup="renderPersonSelector()" style="width:100%; margin-bottom:10px;">
+          <div id="person-selector-list" class="person-list-box"></div>
+        </div>
+
+        <div id="person-detail-pane"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 3: BALANÇ PER PERSONA -> PU VS PT                     -->
+  <!-- ========================================================= -->
+  <div id="tab-pu-pt" class="section-panel">
+    <div class="insights-grid">
+      <div class="insight-box">
+        <strong>Líders en transversalitat (<code>PT</code>):</strong> <strong>Dídac Ferrer</strong> (105,91 h · 26,3%), <strong>Mireia de Mingo</strong> (55,70 h · 23,3%), <strong>Anna Bernat</strong> (53,75 h · 18,8%) i <strong>Estefania Pérez</strong> (47,26 h · 43,7%) concentren el major pes en projectes transversals.
+      </div>
+      <div class="insight-box">
+        <strong>Dins dels <code>PU</code> (77,9% global):</strong> El <strong>55,7%</strong> correspon a execució operativa de programes/casos (<code>1.253,83 h</code>) i el <strong>44,3%</strong> a gestió, coordinació i seguiment d'unitat (<code>998,47 h</code>).
+      </div>
+      <div class="insight-box">
+        <strong>Cobertura quasi completa:</strong> 11 de les 15 persones actives superen el <strong>96,5%</strong> de classificació automàtica; el pendent global és de només <strong>52,84 h (1,8%)</strong>.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3A. Perfil per Persona: Processos d'Unitat (Operatiu vs Gestió) vs Projectes Transversals (PT)</h2>
+      <p class="card-desc">Visualització comparativa del pes de l'activitat ordinària d'unitat (<code>PU</code>, diferenciant execució operativa i gestió) respecte als projectes transversals (<code>PT</code>) i formació/sindical.</p>
+
+      <div class="legend">
+        <div class="legend-item"><span class="dot" style="background:var(--c-pu-op)"></span>PU · Execució Operativa</div>
+        <div class="legend-item"><span class="dot" style="background:var(--c-pu-gest)"></span>PU · Gestió i Coordinació</div>
+        <div class="legend-item"><span class="dot" style="background:var(--c-pt)"></span>Projectes Transversals (PT)</div>
+        <div class="legend-item"><span class="dot" style="background:var(--c-sind)"></span>Sindical i Formació</div>
+        <div class="legend-item"><span class="dot" style="background:var(--c-pend)"></span>Pendent</div>
+      </div>
+
+      <div id="chart-person-pu-pt" class="bar-list"></div>
+    </div>
+
+    <div class="card">
+      <h2>3B. Taula Comparativa PU vs PT per Persona</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Persona</th>
+              <th>Unitat</th>
+              <th class="num">PU · Operatiu</th>
+              <th class="num">PU · Gestió</th>
+              <th class="num">Total PU</th>
+              <th class="num">% PU</th>
+              <th class="num">Total PT</th>
+              <th class="num">% PT</th>
+              <th class="num">Sind./Form.</th>
+              <th class="num">Pendent</th>
+              <th class="num">Total Imp.</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-person-pu-pt"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB 4: CATÀLEG GLOBAL DE PROJECTES I PROCESSOS            -->
+  <!-- ========================================================= -->
+  <div id="tab-cataleg" class="section-panel">
+    <div class="card">
+      <h2>4. Catàleg Complet de Projectes i Processos (44 codis actius)</h2>
+      <p class="card-desc">Filtra per bloc (<code>PU</code> o <code>PT</code>) o per unitat de destí per veure quines persones participen en cada projecte/procés i quin percentatge d'hores hi aporta cadascuna.</p>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <select id="cat-filter-bloc" onchange="renderCatalog()">
+          <option value="ALL">Tots els blocs (PU + PT + Sind./Form.)</option>
+          <option value="Projectes Transversals (PT)">Només Projectes Transversals (PT · 13)</option>
+          <option value="Processos d'Unitat (PU)">Només Processos d'Unitat (PU · 28)</option>
+          <option value="Sindical i Formació">Sindical i Formació (2)</option>
+        </select>
+        <select id="cat-filter-unit" onchange="renderCatalog()">
+          <option value="ALL">Totes les unitats de destí</option>
+          <option value="Projectes Transversals (PT)">Projectes Transversals (PT)</option>
+          <option value="GIC (Transversal)">GIC (Transversal)</option>
+          <option value="USIS">USIS</option>
+          <option value="UID">UID</option>
+          <option value="CCD">CCD</option>
+          <option value="UM">UM</option>
+        </select>
+        <input type="text" id="cat-search" placeholder="Cercar codi o persona..." onkeyup="renderCatalog()" style="min-width:220px;">
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Codi</th>
+              <th>Bloc</th>
+              <th>Unitat Destí</th>
+              <th class="num">Hores</th>
+              <th class="num">% GIC</th>
+              <th class="num">Cites</th>
+              <th>Equip Participant (hores i % del projecte)</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-catalog"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="warn-banner">
+    <strong>Nota d'abast del pilot (15 de 17 persones):</strong> L'anàlisi detallada exclou <strong>Anna Maria Carretero</strong> (UM: 14,50 h visibles / 86,66 h brutes) i <strong>Aina Troncoso</strong> (UID: 0,00 h visibles / 88,49 h brutes), que mantenen el calendari en mode <em>«Només lliure/ocupat»</em> (<code>freeBusyReader</code>) fins al desplegament de permisos de gener de 2027.
+  </div>
+
+</div>
+
+<script>
+const DATA = {"people": [{"persona": "Dídac Ferrer", "unitat_base": "GIC", "estat": "Complet (V1)", "total_brut": 1843.54, "total_imputable": 403.1, "pct_classificat": 96.5, "exclos": false, "unitats": {"CCD": {"hores": 7.08, "reg": 9}, "GIC (Transversal)": {"hores": 155.98, "reg": 180}, "Pendent de classificar": {"hores": 14.17, "reg": 16}, "Projectes Transversals (PT)": {"hores": 105.91, "reg": 55}, "Sindical i Formació": {"hores": 19.33, "reg": 11}, "UID": {"hores": 24.19, "reg": 27}, "UM": {"hores": 2.0, "reg": 2}, "USIS": {"hores": 74.44, "reg": 69}}, "blocs": {"Pendent de classificar": {"hores": 14.17, "reg": 16}, "Processos d'Unitat (PU)": {"hores": 263.69, "reg": 287}, "Projectes Transversals (PT)": {"hores": 105.91, "reg": 55}, "Sindical i Formació": {"hores": 19.33, "reg": 11}}, "subblocs": {"PU · Gestió": {"hores": 140.57, "reg": 167}, "PU · Operatiu": {"hores": 123.12, "reg": 120}, "Pendent de classificar": {"hores": 14.17, "reg": 16}, "Projectes Transversals (PT)": {"hores": 105.91, "reg": 55}, "Sindical i Formació": {"hores": 19.33, "reg": 11}}, "codis": [{"codi": "GIC-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 116.65, "reg": 141, "pct": 28.9, "exemples": [{"titol": "Tanc setm. + Prep. R dilluns", "hores": 25.62}, {"titol": "Equip Base", "hores": 18.12}, {"titol": "Preparació reunions", "hores": 11.62}]}, {"codi": "GIC-PT.UNITE", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 80.88, "reg": 27, "pct": 20.1, "exemples": [{"titol": "Dialogue Unite! Stockholm", "hores": 36.99}, {"titol": "Dia de treball projecte Rehealms", "hores": 9.0}, {"titol": "vol STO-BCN", "hores": 4.83}]}, {"codi": "USIS-SOST.CS", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 19.09, "reg": 17, "pct": 4.7, "exemples": [{"titol": "Process Greening ETSEIB", "hores": 2.33}, {"titol": "ABPxODS", "hores": 2.08}, {"titol": "Pla mobilitat", "hores": 2.0}]}, {"codi": "GIC-INNOVACIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 17.99, "reg": 18, "pct": 4.5, "exemples": [{"titol": "Jornada de treball del Pacte de ciutat contra les soledatS", "hores": 2.58}, {"titol": "Reunió treball  / Pizza Circ Tank", "hores": 1.83}, {"titol": "CCCB Drap Art", "hores": 1.33}]}, {"codi": "USIS-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 17.84, "reg": 18, "pct": 4.4, "exemples": [{"titol": "Coord SIS", "hores": 9.07}, {"titol": "[USIS] Coord SIS", "hores": 1.58}, {"titol": "UPC Sostenible (Joan Carles / Didac)", "hores": 1.34}]}, {"codi": "UID-IGUALTAT", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 17.18, "reg": 21, "pct": 4.3, "exemples": [{"titol": "Despatx Igualtat/Diversitat", "hores": 3.35}, {"titol": "Grup masculinitats igualitàries", "hores": 1.5}, {"titol": "Reunió híbrida: Comissió Negociadora del V Pla d'Igualdat", "hores": 1.5}]}, {"codi": "GIC-SINDICAL", "bloc": "Sindical i Formació", "unitat_desti": "Sindical i Formació", "hores": 15.0, "reg": 7, "pct": 3.7, "exemples": [{"titol": "Junta i CE PDI", "hores": 4.0}, {"titol": "Entrevistes concurs funcionari PH 9 llocs TGN3", "hores": 2.67}, {"titol": "Realització prova concurs funcionari PH 9 llocs TGN3", "hores": 2.5}]}, {"codi": "PENDENT_CLASSIFICAR", "bloc": "Pendent de classificar", "unitat_desti": "Pendent de classificar", "hores": 14.17, "reg": 16, "pct": 3.5, "exemples": [{"titol": "Entre aigües i arrels, un passeig conscient als aiguamolls", "hores": 3.0}, {"titol": "Vista StPau/ESADE?", "hores": 1.83}, {"titol": "Pia Moret / ruben", "hores": 1.58}]}, {"codi": "GIC-COORDINACIO-UPC", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 11.16, "reg": 10, "pct": 2.8, "exemples": [{"titol": "Reunió de gerència (Sala d’Actes del Vèrtex)", "hores": 2.33}, {"titol": "(?) reunio FCIM", "hores": 2.0}, {"titol": "Revisió dels processos transversals de l’SGIQ marc de la UPC - 2026", "hores": 1.5}]}, {"codi": "USIS-NS.PARTICIP", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 9.92, "reg": 7, "pct": 2.5, "exemples": [{"titol": "DNIAMNITZACIO ALUMNI CIEEA Donosti", "hores": 4.83}, {"titol": "Preparacio taller alumni", "hores": 1.25}, {"titol": "AUCOOP i Nexus Social", "hores": 1.0}]}, {"codi": "GIC-XARXES-NAC", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 7.17, "reg": 6, "pct": 1.8, "exemples": [{"titol": "Sesión UPV-EHU role playing (+UPC)", "hores": 2.83}, {"titol": "Mesa Redonda ENARSU ", "hores": 2.08}, {"titol": "Didac/Paola (ENARSU) - Gracia", "hores": 0.67}]}, {"codi": "USIS-NS.REPTES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 6.92, "reg": 7, "pct": 1.7, "exemples": [{"titol": "Return - sessió de treball i altres", "hores": 4.5}, {"titol": "Sessió reptes", "hores": 2.0}, {"titol": "L50 Trucar Didac (recursos UPC?)", "hores": 0.42}]}, {"codi": "USIS-3ABOLA.MEMORIES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 6.5, "reg": 5, "pct": 1.6, "exemples": [{"titol": "Presentació informe sostenibilitat", "hores": 2.08}, {"titol": "revisar informe de sostenibilitat", "hores": 1.58}, {"titol": "Trobada presencial: Informe sostenibilitat (propostes Elena i Ariadna)", "hores": 1.5}]}, {"codi": "GIC-PT.USCAT", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 6.24, "reg": 5, "pct": 1.5, "exemples": [{"titol": "Reunió Xarxa catalana d'universitats saludables (Xarxa Us.cat)", "hores": 1.83}, {"titol": "Lliurament Premis promoció de la salut Xarxa Us.cat", "hores": 1.5}, {"titol": "[SOST] Reunió traspàs Xarxa us.cat", "hores": 1.25}]}, {"codi": "CCD-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "CCD", "hores": 6.08, "reg": 8, "pct": 1.5, "exemples": [{"titol": "Dpx Didac-XaviO", "hores": 4.58}, {"titol": "Consell del CCD", "hores": 1.5}]}, {"codi": "UID-INCLUSIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 5.59, "reg": 4, "pct": 1.4, "exemples": [{"titol": "I Jornada d’Inclusió de l’ETSEIB", "hores": 3.5}, {"titol": "Ajuts residència", "hores": 1.0}, {"titol": "Recap Ajudes residència", "hores": 0.67}]}, {"codi": "USIS-SOST.CL", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 5.41, "reg": 5, "pct": 1.3, "exemples": [{"titol": "Entrevistes TG3", "hores": 2.08}, {"titol": "correccio TG3", "hores": 1.33}, {"titol": "Corregir Prova Tg3", "hores": 0.83}]}, {"codi": "GIC-PT.SINTROPIA", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 4.58, "reg": 3, "pct": 1.1, "exemples": [{"titol": "Jornada risc psiucosoicial i benestar laboral", "hores": 2.33}, {"titol": "Programa cercles de benestar pilot", "hores": 1.5}, {"titol": "Benestar Laboral - Emocional", "hores": 0.75}]}, {"codi": "USIS-NS.CONVO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 4.5, "reg": 3, "pct": 1.1, "exemples": [{"titol": "Trobada projectes 1a convo NS", "hores": 2.0}, {"titol": "Upc-caixa enginyers", "hores": 1.5}, {"titol": "Convocatòria Nexus Social - engeguem motors!", "hores": 1.0}]}, {"codi": "GIC-FORMACIO", "bloc": "Sindical i Formació", "unitat_desti": "Sindical i Formació", "hores": 4.33, "reg": 4, "pct": 1.1, "exemples": [{"titol": "Nexus Social - programació del curs (presencial, si podem...)", "hores": 2.0}, {"titol": "Ed6. Formació Específica en PRL per Equip de Gerència i Caps", "hores": 1.0}, {"titol": "Inauguració de curs VX", "hores": 0.83}]}, {"codi": "GIC-PT.IDG", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 4.18, "reg": 7, "pct": 1.0, "exemples": [{"titol": "Comitè Ètica UPC - Estudi IDG", "hores": 1.0}, {"titol": "Seminaire IDG avril BCN", "hores": 0.75}, {"titol": "Devolución IDG Workshop UPC/Boris", "hores": 0.67}]}, {"codi": "USIS-SOST.CR", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 3.59, "reg": 6, "pct": 0.9, "exemples": [{"titol": "Reunió presencial_Proposta de jornada de treball: estratègia de campus sostenibles i xarxa de projectes d'R+D+I", "hores": 1.0}, {"titol": "Gestió residus de bateries Campus Nord (híbrida)", "hores": 0.83}, {"titol": "[online] Electronics Watch ", "hores": 0.67}]}, {"codi": "GIC-PT.CONGRES-XICS", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 3.17, "reg": 3, "pct": 0.8, "exemples": [{"titol": "Trobada mixta: Xarxa d'Interlocutors/es de Compromís social", "hores": 2.0}, {"titol": "Preparació congrés de compromís social i cultura 2027 UPC", "hores": 0.67}, {"titol": "Didac / Eva Reunió XICS", "hores": 0.5}]}, {"codi": "GIC-COMUNICACIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 3.01, "reg": 5, "pct": 0.7, "exemples": [{"titol": "Butlletí CS", "hores": 1.0}, {"titol": "Seguiment Oriol Lladó", "hores": 0.67}, {"titol": "Comunicació CCD", "hores": 0.5}]}, {"codi": "GIC-PT.REUTILITZA", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 2.26, "reg": 3, "pct": 0.6, "exemples": [{"titol": "Seguiment Comissió funcional de Suport TIC a la Comunitat", "hores": 1.84}, {"titol": "Temes TIC-Reutilitza-Sost", "hores": 0.42}]}, {"codi": "UM-PROJECTE-FRAU", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UM", "hores": 2.0, "reg": 2, "pct": 0.5, "exemples": [{"titol": "Reunió presencial Frau acadèmic i integritat acadèmica", "hores": 2.0}]}, {"codi": "GIC-PT.CARELAB", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 1.84, "reg": 3, "pct": 0.5, "exemples": [{"titol": "(Online) Projecte livingLab voluntariat / ecology of care UPC", "hores": 0.75}, {"titol": "[NS] Ecology of care - livinglab", "hores": 0.67}, {"titol": "Voluntariat", "hores": 0.42}]}, {"codi": "UID-BENESTAR", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 1.42, "reg": 2, "pct": 0.4, "exemples": [{"titol": "Servei d'Orientació Psicològica", "hores": 0.75}, {"titol": "visita espai benestar pati FME", "hores": 0.67}]}, {"codi": "GIC-PT.8M", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 1.0, "reg": 1, "pct": 0.2, "exemples": [{"titol": "Reunió presencial acte institucional 8M UPC- a la FIB", "hores": 1.0}]}, {"codi": "CCD-PROJECTES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "CCD", "hores": 1.0, "reg": 1, "pct": 0.2, "exemples": [{"titol": "INICI PROJECTE ITSV", "hores": 1.0}]}, {"codi": "USIS-3ABOLA.KPI", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 0.67, "reg": 1, "pct": 0.2, "exemples": [{"titol": "temes diversos UPC_Pere / Didac", "hores": 0.67}]}, {"codi": "GIC-PT.LTIEC", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 0.67, "reg": 1, "pct": 0.2, "exemples": [{"titol": "[online] Projecte La teva idea és ciència", "hores": 0.67}]}, {"codi": "GIC-PT.PROU-PAE", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 0.67, "reg": 1, "pct": 0.2, "exemples": [{"titol": "PAE Telecos", "hores": 0.67}]}, {"codi": "GIC-PT.COPES", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 0.42, "reg": 1, "pct": 0.1, "exemples": [{"titol": "projecte copa menstrual", "hores": 0.42}]}], "mesos": {"2026-09": {"Pendent de classificar": 4.08, "Processos d'Unitat (PU)": 73.21, "Projectes Transversals (PT)": 15.34, "Sindical i Formació": 6.83}, "2026-10": {"Pendent de classificar": 5.17, "Processos d'Unitat (PU)": 79.36, "Projectes Transversals (PT)": 68.4, "Sindical i Formació": 4.33}, "2026-11": {"Pendent de classificar": 3.42, "Processos d'Unitat (PU)": 90.28, "Projectes Transversals (PT)": 15.42, "Sindical i Formació": 5.5}, "2026-12": {"Pendent de classificar": 1.5, "Processos d'Unitat (PU)": 20.84, "Projectes Transversals (PT)": 6.75, "Sindical i Formació": 2.67}}}, {"persona": "Pere Losantos", "unitat_base": "GIC", "estat": "Complet (V1)", "total_brut": 372.2, "total_imputable": 324.7, "pct_classificat": 100.0, "exclos": false, "unitats": {"CCD": {"hores": 3.5, "reg": 3}, "GIC (Transversal)": {"hores": 77.57, "reg": 76}, "Projectes Transversals (PT)": {"hores": 36.84, "reg": 31}, "Sindical i Formació": {"hores": 16.0, "reg": 6}, "UID": {"hores": 5.17, "reg": 6}, "UM": {"hores": 2.0, "reg": 2}, "USIS": {"hores": 183.62, "reg": 138}}, "blocs": {"Processos d'Unitat (PU)": {"hores": 271.86, "reg": 225}, "Projectes Transversals (PT)": {"hores": 36.84, "reg": 31}, "Sindical i Formació": {"hores": 16.0, "reg": 6}}, "subblocs": {"PU · Gestió": {"hores": 83.63, "reg": 88}, "PU · Operatiu": {"hores": 188.23, "reg": 137}, "Projectes Transversals (PT)": {"hores": 36.84, "reg": 31}, "Sindical i Formació": {"hores": 16.0, "reg": 6}}, "codis": [{"codi": "USIS-SOST.CL", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 62.99, "reg": 27, "pct": 19.4, "exemples": [{"titol": "CIC actuacions CS", "hores": 9.0}, {"titol": "Pressupost ambiental", "hores": 7.75}, {"titol": "Guia pressupost crue", "hores": 7.0}]}, {"codi": "GIC-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 48.07, "reg": 58, "pct": 14.8, "exemples": [{"titol": "Equip Base", "hores": 8.92}, {"titol": "Coordinació Nexus Social", "hores": 8.75}, {"titol": "Despatx UPC Sostenible", "hores": 4.85}]}, {"codi": "USIS-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 35.56, "reg": 30, "pct": 11.0, "exemples": [{"titol": "Coord SIS", "hores": 9.07}, {"titol": "Reunió coord. UPC Sostenible", "hores": 7.98}, {"titol": "Pressupost", "hores": 3.0}]}, {"codi": "USIS-3ABOLA.MEMORIES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 16.42, "reg": 14, "pct": 5.1, "exemples": [{"titol": "[SOST] Pressupost informe ambiental", "hores": 6.25}, {"titol": "[GIC] Informe ambiental pressupost", "hores": 1.5}, {"titol": "CRUE revisión documento informe ambiental", "hores": 1.0}]}, {"codi": "GIC-FORMACIO", "bloc": "Sindical i Formació", "unitat_desti": "Sindical i Formació", "hores": 16.0, "reg": 6, "pct": 4.9, "exemples": [{"titol": "Formació Presencial: Sessió1_Formació per desenvolupar formacions_Ed3", "hores": 4.0}, {"titol": "Formació Presencial: Sessió2_Formació per desenvolupar formacions_Ed3", "hores": 4.0}, {"titol": "Formació Presencial: Sessió3_Formació per desenvolupar formacions_Ed3", "hores": 4.0}]}, {"codi": "USIS-NS.REPTES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 15.5, "reg": 13, "pct": 4.8, "exemples": [{"titol": "Return - sessió de treball i altres", "hores": 4.5}, {"titol": "[NEXUS] Forms reptes i web", "hores": 3.5}, {"titol": "Sessió reptes", "hores": 2.0}]}, {"codi": "GIC-INNOVACIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 15.09, "reg": 6, "pct": 4.6, "exemples": [{"titol": "Guia impacte ambiental crue", "hores": 6.5}, {"titol": "Inciatives CCSC CIC", "hores": 5.0}, {"titol": "Guia impacte ambiental", "hores": 1.5}]}, {"codi": "USIS-NS.CONVO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 14.0, "reg": 12, "pct": 4.3, "exemples": [{"titol": "Seguiment convoc Nexus Social ", "hores": 4.0}, {"titol": "Trobada projectes 1a convo NS", "hores": 2.0}, {"titol": "Presencial - Seguiment convoc Nexus Social ", "hores": 1.5}]}, {"codi": "GIC-PT.USCAT", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 11.83, "reg": 10, "pct": 3.6, "exemples": [{"titol": "Reunió xarxa catalana d'universitats saludables", "hores": 2.0}, {"titol": "Comissió selecció Premis promoció de la salut Xarxa Us.cat", "hores": 1.5}, {"titol": "Lliurament Premis promoció de la salut Xarxa Us.cat", "hores": 1.5}]}, {"codi": "USIS-3ABOLA.KPI", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 11.34, "reg": 9, "pct": 3.5, "exemples": [{"titol": "DTER + Pla Mob + arreglar PowerBI GIC indicadors", "hores": 2.75}, {"titol": "Fer qüestionari anna b", "hores": 2.25}, {"titol": "Anna Bernat dades", "hores": 1.0}]}, {"codi": "GIC-COMUNICACIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 11.16, "reg": 9, "pct": 3.4, "exemples": [{"titol": "REvisar HTML perfil social i fer perfil social", "hores": 4.0}, {"titol": "Automatització butlletí Agrotech", "hores": 1.0}, {"titol": "Butlletí CS", "hores": 1.0}]}, {"codi": "USIS-SOST.CR", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 10.31, "reg": 13, "pct": 3.2, "exemples": [{"titol": "Digitalització Got UPC Sostenible - primer sprint", "hores": 3.32}, {"titol": "Prioritats compromís social sostenibilitat 26-27", "hores": 1.08}, {"titol": "Reunió Got Sostenible", "hores": 1.0}]}, {"codi": "GIC-PT.UNITE", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 10.25, "reg": 7, "pct": 3.2, "exemples": [{"titol": "Code Like a SuperHero", "hores": 2.0}, {"titol": "Unite! CM8 Dialogue Meetings – Day I (Session 1)", "hores": 2.0}, {"titol": "Unite! CM8 Dialogue Meetings – Day II (Session 1)", "hores": 2.0}]}, {"codi": "USIS-NS.PARTICIP", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 6.92, "reg": 7, "pct": 2.1, "exemples": [{"titol": "Mapathon Vila de Gràcia INS", "hores": 1.5}, {"titol": "[NEXUS] Enginy ETSEIB", "hores": 1.25}, {"titol": "Formació Mapathon", "hores": 1.0}]}, {"codi": "GIC-PT.PROU-PAE", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 5.75, "reg": 6, "pct": 1.8, "exemples": [{"titol": "PAE PROU 3a sessió", "hores": 2.0}, {"titol": "PAE TElecos sensors ambientals 2026-27", "hores": 1.5}, {"titol": "Repte Prou Telecos", "hores": 1.0}]}, {"codi": "USIS-SOST.CS", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 5.75, "reg": 9, "pct": 1.8, "exemples": [{"titol": "Datathon i UPC sostenible", "hores": 1.0}, {"titol": "Mirar funcions sostenibilitat", "hores": 1.0}, {"titol": "Actualització: Pla de Mobilitat UPC", "hores": 0.83}]}, {"codi": "USIS-SOST.AC", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 3.5, "reg": 2, "pct": 1.1, "exemples": [{"titol": "CO2 OCCC", "hores": 2.5}, {"titol": "jornada programari lliure", "hores": 1.0}]}, {"codi": "CCD-PROJECTES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "CCD", "hores": 3.5, "reg": 3, "pct": 1.1, "exemples": [{"titol": "CCD HTML fitxes", "hores": 2.0}, {"titol": "CCD Anna C", "hores": 1.0}, {"titol": "UPC_Pere / Eva ayudita CCD Moçambic", "hores": 0.5}]}, {"codi": "UID-INCLUSIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 2.42, "reg": 3, "pct": 0.7, "exemples": [{"titol": "Ajuts residència", "hores": 1.0}, {"titol": "Ajuts residència UPC - finiquitar", "hores": 1.0}, {"titol": "Tancad criteris Ajut residència", "hores": 0.42}]}, {"codi": "GIC-PT.COPES", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 2.08, "reg": 1, "pct": 0.6, "exemples": [{"titol": "[SOST] Mapathon FME - Lavabos incluius", "hores": 2.08}]}, {"codi": "UM-CASOS", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UM", "hores": 2.0, "reg": 2, "pct": 0.6, "exemples": [{"titol": "Casos d'ús got - Vx", "hores": 1.0}, {"titol": "Mirar casos d'ús", "hores": 1.0}]}, {"codi": "UID-IGUALTAT", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 2.0, "reg": 2, "pct": 0.6, "exemples": [{"titol": "Seguiment I Pla Diversitat", "hores": 1.0}, {"titol": "[DIVERSITAT] Perfil social centres", "hores": 1.0}]}, {"codi": "GIC-PT.CONGRES-XICS", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 2.0, "reg": 1, "pct": 0.6, "exemples": [{"titol": "Trobada mixta: Xarxa d'Interlocutors/es de Compromís social", "hores": 2.0}]}, {"codi": "GIC-PT.REUTILITZA", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 1.84, "reg": 2, "pct": 0.6, "exemples": [{"titol": "Seguiment Comissió funcional de Suport TIC a la Comunitat", "hores": 1.84}]}, {"codi": "GIC-COORDINACIO-UPC", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 1.75, "reg": 2, "pct": 0.5, "exemples": [{"titol": "[GIC] Proposta Gestió GIC 2027", "hores": 1.0}, {"titol": "Revisió dels processos transversals de l’SGIQ marc de la UPC - 2026", "hores": 0.75}]}, {"codi": "GIC-PT.LTIEC", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 1.67, "reg": 2, "pct": 0.5, "exemples": [{"titol": "LTIEC. UPC-ISocial coordinació", "hores": 1.0}, {"titol": "[online] Projecte La teva idea és ciència", "hores": 0.67}]}, {"codi": "GIC-XARXES-NAC", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 1.5, "reg": 1, "pct": 0.5, "exemples": [{"titol": "Reunión UPC-UPV ", "hores": 1.5}]}, {"codi": "GIC-PT.CARELAB", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 1.42, "reg": 2, "pct": 0.4, "exemples": [{"titol": "(Online) Projecte livingLab voluntariat / ecology of care UPC", "hores": 0.75}, {"titol": "[NS] Ecology of care - livinglab", "hores": 0.67}]}, {"codi": "USIS-3ABOLA.RANQUINGS", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 1.33, "reg": 2, "pct": 0.4, "exemples": [{"titol": "Rànquing CYD 2027 (anticipació) + Premis salut", "hores": 0.83}, {"titol": "Enquesta INE", "hores": 0.5}]}, {"codi": "UID-BENESTAR", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 0.75, "reg": 1, "pct": 0.2, "exemples": [{"titol": "Servei d'Orientació Psicològica", "hores": 0.75}]}], "mesos": {"2026-09": {"Processos d'Unitat (PU)": 58.66, "Projectes Transversals (PT)": 4.58, "Sindical i Formació": 16.0}, "2026-10": {"Processos d'Unitat (PU)": 94.73, "Projectes Transversals (PT)": 14.09, "Sindical i Formació": 0.0}, "2026-11": {"Processos d'Unitat (PU)": 99.55, "Projectes Transversals (PT)": 11.42, "Sindical i Formació": 0.0}, "2026-12": {"Processos d'Unitat (PU)": 18.92, "Projectes Transversals (PT)": 6.75, "Sindical i Formació": 0.0}}}, {"persona": "Anna Bernat", "unitat_base": "UID", "estat": "Complet (V1)", "total_brut": 1760.75, "total_imputable": 285.75, "pct_classificat": 96.0, "exclos": false, "unitats": {"GIC (Transversal)": {"hores": 17.15, "reg": 22}, "Pendent de classificar": {"hores": 11.34, "reg": 17}, "Projectes Transversals (PT)": {"hores": 20.33, "reg": 21}, "Sindical i Formació": {"hores": 4.0, "reg": 2}, "UID": {"hores": 226.93, "reg": 158}, "USIS": {"hores": 6.0, "reg": 6}}, "blocs": {"Pendent de classificar": {"hores": 11.34, "reg": 17}, "Processos d'Unitat (PU)": {"hores": 250.08, "reg": 186}, "Projectes Transversals (PT)": {"hores": 20.33, "reg": 21}, "Sindical i Formació": {"hores": 4.0, "reg": 2}}, "subblocs": {"PU · Gestió": {"hores": 83.66, "reg": 90}, "PU · Operatiu": {"hores": 166.42, "reg": 96}, "Pendent de classificar": {"hores": 11.34, "reg": 17}, "Projectes Transversals (PT)": {"hores": 20.33, "reg": 21}, "Sindical i Formació": {"hores": 4.0, "reg": 2}}, "codis": [{"codi": "UID-IGUALTAT", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 105.51, "reg": 39, "pct": 36.9, "exemples": [{"titol": "Formació Protocol Marc CIC", "hores": 28.0}, {"titol": "RUIGEU Màlaga", "hores": 18.5}, {"titol": "III Congrés Internacional Erradicació Violències Masclistes", "hores": 14.0}]}, {"codi": "UID-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 69.51, "reg": 70, "pct": 24.3, "exemples": [{"titol": "Coordinació UID (Anna-Mireia)", "hores": 12.5}, {"titol": "Treball intern", "hores": 11.0}, {"titol": "Reunió Benes", "hores": 10.5}]}, {"codi": "UID-INCLUSIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 45.91, "reg": 45, "pct": 16.1, "exemples": [{"titol": "Justificació UNIDISCAT + beques residència", "hores": 4.0}, {"titol": "I Jornada d’Inclusió de l’ETSEIB", "hores": 3.5}, {"titol": "Primera Jornada d’Inclusió de l’ETSEIB per sensibilitzar i conscienciar la comunitat de l'Escola sobre els reptes d'accessibilitat i la manca d’inclusió actual de les seves instal·lacions.", "hores": 2.5}]}, {"codi": "GIC-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 13.4, "reg": 19, "pct": 4.7, "exemples": [{"titol": "Reunió Equip Direcció", "hores": 4.0}, {"titol": "Reunió equip GIC (quinzenal)", "hores": 3.82}, {"titol": "Gestió econòmica UID", "hores": 1.5}]}, {"codi": "PENDENT_CLASSIFICAR", "bloc": "Pendent de classificar", "unitat_desti": "Pendent de classificar", "hores": 11.34, "reg": 17, "pct": 4.0, "exemples": [{"titol": "Reunió presencial Anna Bernat-Carme ", "hores": 2.0}, {"titol": "Montse/Anna", "hores": 1.5}, {"titol": "Reunió M.V.", "hores": 1.0}]}, {"codi": "GIC-PT.25N", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 8.0, "reg": 8, "pct": 2.8, "exemples": [{"titol": "Acte 25N (ETSAV) - UPC", "hores": 2.0}, {"titol": "Obertura urna 25N", "hores": 1.0}, {"titol": "Reunió organització 25N", "hores": 1.0}]}, {"codi": "UID-BENESTAR", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 6.0, "reg": 4, "pct": 2.1, "exemples": [{"titol": "Marta Musté", "hores": 2.5}, {"titol": "SM-DREU", "hores": 2.0}, {"titol": "Anna / Júlia Informes SOP", "hores": 0.75}]}, {"codi": "GIC-SINDICAL", "bloc": "Sindical i Formació", "unitat_desti": "Sindical i Formació", "hores": 4.0, "reg": 2, "pct": 1.4, "exemples": [{"titol": "Assessorament GIC-SAIP discapacitat - convocatòries PTGAS", "hores": 2.0}, {"titol": "Comissions de convivència curs vinent", "hores": 2.0}]}, {"codi": "GIC-PT.COPES", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 3.0, "reg": 5, "pct": 1.0, "exemples": [{"titol": "Presentació projecte copes menstruals (assignatura recerca acció)", "hores": 1.08}, {"titol": "Assignatura recerca-acció projecte copa menstrual", "hores": 0.83}, {"titol": "Copa menstrual", "hores": 0.42}]}, {"codi": "USIS-NS.REPTES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 2.75, "reg": 2, "pct": 1.0, "exemples": [{"titol": "Jornada Nexus Social: Reptes socials", "hores": 2.25}, {"titol": "Repte assignatura recerca acció", "hores": 0.5}]}, {"codi": "USIS-SOST.CS", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 2.5, "reg": 3, "pct": 0.9, "exemples": [{"titol": "Anna / Mireia - UID", "hores": 1.0}, {"titol": "EAP amb l'Helga", "hores": 0.75}, {"titol": "Estudiantat amb Necessitats de Suport Educatiu", "hores": 0.75}]}, {"codi": "GIC-PT.USCAT", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 2.33, "reg": 2, "pct": 0.8, "exemples": [{"titol": "Declaració de Luxemburg", "hores": 2.33}]}, {"codi": "GIC-XARXES-NAC", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 2.0, "reg": 1, "pct": 0.7, "exemples": [{"titol": "(Anna B.)(Presencial) CIC - Comissió de Compromís Social i Comunitari", "hores": 2.0}]}, {"codi": "GIC-PT.CONGRES-XICS", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 2.0, "reg": 1, "pct": 0.7, "exemples": [{"titol": "Trobada mixta: Xarxa d'Interlocutors/es de Compromís social", "hores": 2.0}]}, {"codi": "GIC-PT.8M", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 2.0, "reg": 2, "pct": 0.7, "exemples": [{"titol": "8M", "hores": 1.0}, {"titol": "Reunió presencial acte institucional 8M UPC- a la FIB", "hores": 1.0}]}, {"codi": "GIC-PT.SINTROPIA", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 1.5, "reg": 1, "pct": 0.5, "exemples": [{"titol": "Programa cercles de benestar pilot", "hores": 1.5}]}, {"codi": "GIC-PT.PROU-PAE", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 1.5, "reg": 2, "pct": 0.5, "exemples": [{"titol": " Casos PROU Anna / Aina", "hores": 1.0}, {"titol": "Casos PROU Anna / Aina", "hores": 0.5}]}, {"codi": "GIC-COORDINACIO-UPC", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 1.0, "reg": 1, "pct": 0.3, "exemples": [{"titol": "Proposta Gestió GIC 2027", "hores": 1.0}]}, {"codi": "USIS-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 0.75, "reg": 1, "pct": 0.3, "exemples": [{"titol": "Esteban / Anna Estat de comptes UID", "hores": 0.75}]}, {"codi": "GIC-COMUNICACIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 0.75, "reg": 1, "pct": 0.3, "exemples": [{"titol": "Entrega document Oriol LLadó", "hores": 0.75}]}], "mesos": {"2026-09": {"Pendent de classificar": 3.25, "Processos d'Unitat (PU)": 32.0, "Projectes Transversals (PT)": 5.08, "Sindical i Formació": 0.0}, "2026-10": {"Pendent de classificar": 5.92, "Processos d'Unitat (PU)": 97.91, "Projectes Transversals (PT)": 4.92, "Sindical i Formació": 2.0}, "2026-11": {"Pendent de classificar": 1.17, "Processos d'Unitat (PU)": 98.84, "Projectes Transversals (PT)": 8.0, "Sindical i Formació": 2.0}, "2026-12": {"Pendent de classificar": 1.0, "Processos d'Unitat (PU)": 21.33, "Projectes Transversals (PT)": 2.33, "Sindical i Formació": 0.0}}}, {"persona": "Jèssica Ahaik", "unitat_base": "UM", "estat": "Complet V3 (Privat -> UM-CASOS)", "total_brut": 283.35, "total_imputable": 256.35, "pct_classificat": 100.0, "exclos": false, "unitats": {"Projectes Transversals (PT)": {"hores": 27.0, "reg": 16}, "UM": {"hores": 229.35, "reg": 181}}, "blocs": {"Processos d'Unitat (PU)": {"hores": 229.35, "reg": 181}, "Projectes Transversals (PT)": {"hores": 27.0, "reg": 16}}, "subblocs": {"PU · Gestió": {"hores": 26.25, "reg": 20}, "PU · Operatiu": {"hores": 203.1, "reg": 161}, "Projectes Transversals (PT)": {"hores": 27.0, "reg": 16}}, "codis": [{"codi": "UM-CASOS", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UM", "hores": 196.6, "reg": 157, "pct": 76.7, "exemples": [{"titol": "(Esdeveniment privat)", "hores": 184.6}, {"titol": "Gestió casos ", "hores": 1.5}, {"titol": "Acompanyament UPC-Cu.Re 1/10", "hores": 1.0}]}, {"codi": "GIC-PT.SINTROPIA", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 27.0, "reg": 16, "pct": 10.5, "exemples": [{"titol": "Posdcast cercle de sintropia", "hores": 4.0}, {"titol": "Jornada benestar i risc psicosocial ", "hores": 3.5}, {"titol": "Preparar xerrada EEBE ", "hores": 3.0}]}, {"codi": "UM-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UM", "hores": 26.25, "reg": 20, "pct": 10.2, "exemples": [{"titol": "Preparar setmana ", "hores": 19.5}, {"titol": "Tasques internes ", "hores": 4.5}, {"titol": "Reunió presencial Albert", "hores": 1.0}]}, {"codi": "UM-FORMACIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UM", "hores": 4.0, "reg": 2, "pct": 1.6, "exemples": [{"titol": "Revisar formació mentors ", "hores": 2.0}, {"titol": "Revisar formació mentors + dinàmiques ", "hores": 2.0}]}, {"codi": "UM-PROJECTE-FRAU", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UM", "hores": 2.5, "reg": 2, "pct": 1.0, "exemples": [{"titol": "Frau acadèmic ", "hores": 1.5}, {"titol": "Reunió de treball Frau acadèmic ", "hores": 1.0}]}], "mesos": {"2026-09": {"Processos d'Unitat (PU)": 79.76, "Projectes Transversals (PT)": 4.5}, "2026-10": {"Processos d'Unitat (PU)": 69.75, "Projectes Transversals (PT)": 4.0}, "2026-11": {"Processos d'Unitat (PU)": 62.92, "Projectes Transversals (PT)": 14.5}, "2026-12": {"Processos d'Unitat (PU)": 16.92, "Projectes Transversals (PT)": 4.0}}}, {"persona": "Mireia de Mingo", "unitat_base": "GIC", "estat": "Complet (V1)", "total_brut": 267.56, "total_imputable": 238.98, "pct_classificat": 99.1, "exclos": false, "unitats": {"GIC (Transversal)": {"hores": 46.85, "reg": 50}, "Pendent de classificar": {"hores": 2.08, "reg": 1}, "Projectes Transversals (PT)": {"hores": 46.9, "reg": 47}, "UM": {"hores": 1.0, "reg": 1}, "USIS": {"hores": 142.15, "reg": 140}}, "blocs": {"Pendent de classificar": {"hores": 2.08, "reg": 1}, "Processos d'Unitat (PU)": {"hores": 190.0, "reg": 191}, "Projectes Transversals (PT)": {"hores": 46.9, "reg": 47}}, "subblocs": {"PU · Gestió": {"hores": 77.74, "reg": 79}, "PU · Operatiu": {"hores": 112.26, "reg": 112}, "Pendent de classificar": {"hores": 2.08, "reg": 1}, "Projectes Transversals (PT)": {"hores": 46.9, "reg": 47}}, "codis": [{"codi": "USIS-SOST.CR", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 41.96, "reg": 44, "pct": 17.6, "exemples": [{"titol": "UdG Jornada comerç just", "hores": 7.33}, {"titol": "Digitalització Got UPC Sostenible - primer sprint", "hores": 3.32}, {"titol": "Revisió Plecs Licitació Gestió Residus   [Meet]", "hores": 2.0}]}, {"codi": "GIC-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 40.44, "reg": 44, "pct": 16.9, "exemples": [{"titol": "REVISAR TASKS", "hores": 18.62}, {"titol": "Despatx UPC Sostenible", "hores": 4.85}, {"titol": "Reunió Equip Direcció", "hores": 4.0}]}, {"codi": "USIS-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 37.3, "reg": 35, "pct": 15.6, "exemples": [{"titol": "Reunió coord. UPC Sostenible", "hores": 9.31}, {"titol": "Coord SIS", "hores": 9.07}, {"titol": "Processos de sostenibilitat", "hores": 2.0}]}, {"codi": "GIC-PT.USCAT", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 32.56, "reg": 30, "pct": 13.6, "exemples": [{"titol": "Presentació Xarxa Us.cat/paraules rector", "hores": 2.83}, {"titol": "Declaració de Luxemburg", "hores": 2.33}, {"titol": "Reunió xarxa catalana d'universitats saludables", "hores": 2.0}]}, {"codi": "USIS-SOST.CS", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 24.5, "reg": 32, "pct": 10.3, "exemples": [{"titol": "REC TARDOR 2026", "hores": 5.0}, {"titol": "Comissió negociadora del Pla de Mobilitat Sostenible de la UPC", "hores": 1.58}, {"titol": "Som Mobilitat - UPC", "hores": 1.58}]}, {"codi": "USIS-SOST.CL", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 23.98, "reg": 16, "pct": 10.0, "exemples": [{"titol": "Jornada RSU UAB", "hores": 4.83}, {"titol": "CRUE Sostenibilidad", "hores": 3.08}, {"titol": "Research café. Programari lliure i codi obert", "hores": 2.58}]}, {"codi": "GIC-PT.COPES", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 8.42, "reg": 11, "pct": 3.5, "exemples": [{"titol": "Mapathon FME - Lavabos incluius", "hores": 2.08}, {"titol": "Presentació projecte copes menstruals (assignatura recerca acció)", "hores": 1.08}, {"titol": "Reunió projecte lavabos UPC - Salut menstrual (amb escoles)", "hores": 1.0}]}, {"codi": "USIS-3ABOLA.KPI", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 3.67, "reg": 4, "pct": 1.5, "exemples": [{"titol": "Acreditació Projectes Espacio de Datos DNSH", "hores": 1.0}, {"titol": "Validació acreditada compliment DNSH - Convocatòria EDs", "hores": 1.0}, {"titol": "Validació acreditada compliment DNSH - Convocatòria Espacio de Datos", "hores": 1.0}]}, {"codi": "USIS-NS.REPTES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 3.5, "reg": 3, "pct": 1.5, "exemples": [{"titol": "Sessió reptes", "hores": 2.0}, {"titol": "Soledat Ajbcn", "hores": 1.0}, {"titol": "Repte assignatura recerca acció", "hores": 0.5}]}, {"codi": "GIC-COMUNICACIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 3.41, "reg": 4, "pct": 1.4, "exemples": [{"titol": "Gala media-UPC", "hores": 1.0}, {"titol": "Reunió inici revisió web UPC Sostenible (presencial)", "hores": 0.83}, {"titol": "Revisió web UPC Sostenible", "hores": 0.83}]}, {"codi": "USIS-NS.PARTICIP", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 2.83, "reg": 2, "pct": 1.2, "exemples": [{"titol": "Webinar: Supporting community engagement in higher education", "hores": 1.83}, {"titol": "Formació Mapathon", "hores": 1.0}]}, {"codi": "GIC-PT.UNITE", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 2.5, "reg": 3, "pct": 1.0, "exemples": [{"titol": "Unite! Volunteers program revisió temes", "hores": 1.0}, {"titol": "Unite! Volunteers programme", "hores": 1.0}, {"titol": "Mireia / Pol Unite! volunteering", "hores": 0.5}]}, {"codi": "PENDENT_CLASSIFICAR", "bloc": "Pendent de classificar", "unitat_desti": "Pendent de classificar", "hores": 2.08, "reg": 1, "pct": 0.9, "exemples": [{"titol": "Treball previ individual + 9.30 trobada nostra", "hores": 2.08}]}, {"codi": "GIC-PT.CONGRES-XICS", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 2.0, "reg": 1, "pct": 0.8, "exemples": [{"titol": "Trobada mixta: Xarxa d'Interlocutors/es de Compromís social", "hores": 2.0}]}, {"codi": "USIS-SOST.AC", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 1.58, "reg": 1, "pct": 0.7, "exemples": [{"titol": "Acord voluntaris - Fitxes tècniques", "hores": 1.58}]}, {"codi": "GIC-XARXES-NAC", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 1.5, "reg": 1, "pct": 0.6, "exemples": [{"titol": "Reunión UPC-UPV ", "hores": 1.5}]}, {"codi": "USIS-3ABOLA.MEMORIES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 1.5, "reg": 1, "pct": 0.6, "exemples": [{"titol": "Trobada presencial: Informe sostenibilitat (propostes Elena i Ariadna)", "hores": 1.5}]}, {"codi": "GIC-XARXES-INT", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 1.5, "reg": 1, "pct": 0.6, "exemples": [{"titol": "Visita UPC Cíntia Raquel Ferraz (UNICAMP)", "hores": 1.5}]}, {"codi": "GIC-PT.REUTILITZA", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 1.42, "reg": 2, "pct": 0.6, "exemples": [{"titol": "Formulari reutilització + Donacions Institut Pebralbes", "hores": 1.0}, {"titol": "Temes TIC-Reutilitza-Sost", "hores": 0.42}]}, {"codi": "USIS-3ABOLA.RANQUINGS", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 1.33, "reg": 2, "pct": 0.6, "exemples": [{"titol": "Rànquing CYD 2027 (anticipació) + Premis salut", "hores": 0.83}, {"titol": "Enquesta INE", "hores": 0.5}]}, {"codi": "UM-CASOS", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UM", "hores": 1.0, "reg": 1, "pct": 0.4, "exemples": [{"titol": "Casos d'ús got - Vx", "hores": 1.0}]}], "mesos": {"2026-09": {"Pendent de classificar": 0.0, "Processos d'Unitat (PU)": 34.83, "Projectes Transversals (PT)": 10.91}, "2026-10": {"Pendent de classificar": 2.08, "Processos d'Unitat (PU)": 71.69, "Projectes Transversals (PT)": 9.43}, "2026-11": {"Pendent de classificar": 0.0, "Processos d'Unitat (PU)": 65.41, "Projectes Transversals (PT)": 18.15}, "2026-12": {"Pendent de classificar": 0.0, "Processos d'Unitat (PU)": 18.07, "Projectes Transversals (PT)": 8.41}}}, {"persona": "Xavi Ortega", "unitat_base": "CCD", "estat": "Complet (V1)", "total_brut": 652.57, "total_imputable": 216.91, "pct_classificat": 96.9, "exclos": false, "unitats": {"CCD": {"hores": 131.08, "reg": 119}, "GIC (Transversal)": {"hores": 25.49, "reg": 25}, "Pendent de classificar": {"hores": 6.75, "reg": 9}, "Projectes Transversals (PT)": {"hores": 20.42, "reg": 30}, "Sindical i Formació": {"hores": 27.5, "reg": 17}, "UID": {"hores": 1.5, "reg": 1}, "UM": {"hores": 0.75, "reg": 1}, "USIS": {"hores": 3.42, "reg": 5}}, "blocs": {"Pendent de classificar": {"hores": 6.75, "reg": 9}, "Processos d'Unitat (PU)": {"hores": 162.24, "reg": 151}, "Projectes Transversals (PT)": {"hores": 20.42, "reg": 30}, "Sindical i Formació": {"hores": 27.5, "reg": 17}}, "subblocs": {"PU · Gestió": {"hores": 84.49, "reg": 86}, "PU · Operatiu": {"hores": 77.75, "reg": 65}, "Pendent de classificar": {"hores": 6.75, "reg": 9}, "Projectes Transversals (PT)": {"hores": 20.42, "reg": 30}, "Sindical i Formació": {"hores": 27.5, "reg": 17}}, "codis": [{"codi": "CCD-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "CCD", "hores": 61.58, "reg": 63, "pct": 28.4, "exemples": [{"titol": "Equip CCD+direcció", "hores": 14.0}, {"titol": "Equip petit CCD", "hores": 12.0}, {"titol": "Preparar reunions", "hores": 9.75}]}, {"codi": "CCD-PROJECTES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "CCD", "hores": 43.25, "reg": 39, "pct": 19.9, "exemples": [{"titol": "Jornada Laboratori Narratives Transformadores (UOC)", "hores": 3.5}, {"titol": "Taula rodona Dret Ciutat (ETSAB-ASFE)-Sala de Graus", "hores": 3.0}, {"titol": "2 sessió de treball Pol Humanitari - Universitats", "hores": 2.0}]}, {"codi": "CCD-ALIANCES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "CCD", "hores": 26.25, "reg": 17, "pct": 12.1, "exemples": [{"titol": "XT de Cooperació - proposta Uniact! - PRESENCIAL", "hores": 3.5}, {"titol": "XTC (convoca CIC)", "hores": 3.0}, {"titol": "ACCD-Marta Grau", "hores": 2.0}]}, {"codi": "GIC-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 21.74, "reg": 21, "pct": 10.0, "exemples": [{"titol": "Workshop on the Future of Gaza: Urban Infrastructure and Community Reconstruction", "hores": 8.5}, {"titol": "Reunió Equip Direcció", "hores": 4.0}, {"titol": "Reunió equip GIC (quinzenal)", "hores": 3.82}]}, {"codi": "GIC-PT.REUTILITZA", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 17.67, "reg": 28, "pct": 8.1, "exemples": [{"titol": "reunions reutilitza", "hores": 11.25}, {"titol": "Respostes Reuti", "hores": 1.75}, {"titol": "Revisar correu Reuti", "hores": 1.0}]}, {"codi": "GIC-FORMACIO", "bloc": "Sindical i Formació", "unitat_desti": "Sindical i Formació", "hores": 14.25, "reg": 10, "pct": 6.6, "exemples": [{"titol": "Curs SDP", "hores": 6.75}, {"titol": "Curs Ciència Ciutadana", "hores": 3.0}, {"titol": "Formació SDP", "hores": 3.0}]}, {"codi": "GIC-SINDICAL", "bloc": "Sindical i Formació", "unitat_desti": "Sindical i Formació", "hores": 13.25, "reg": 7, "pct": 6.1, "exemples": [{"titol": "Plenari ordinari CE PTGAS-L 18/11/26", "hores": 3.0}, {"titol": "Plenari ordinari CE PTGAS-L 29/9/26", "hores": 3.0}, {"titol": "Plenari PTGAS Gerència", "hores": 2.25}]}, {"codi": "PENDENT_CLASSIFICAR", "bloc": "Pendent de classificar", "unitat_desti": "Pendent de classificar", "hores": 6.75, "reg": 9, "pct": 3.1, "exemples": [{"titol": "Revisar doc Pla Estratègic", "hores": 1.5}, {"titol": "2 Sessió Universitats", "hores": 1.0}, {"titol": "Joan Moreno", "hores": 1.0}]}, {"codi": "GIC-PT.CONGRES-XICS", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 2.0, "reg": 1, "pct": 0.9, "exemples": [{"titol": "Trobada mixta: Xarxa d'Interlocutors/es de Compromís social", "hores": 2.0}]}, {"codi": "GIC-COMUNICACIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 2.0, "reg": 2, "pct": 0.9, "exemples": [{"titol": "Anar UB (Comunicació)", "hores": 1.0}, {"titol": "Web CCD", "hores": 1.0}]}, {"codi": "GIC-COORDINACIO-UPC", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 1.75, "reg": 2, "pct": 0.8, "exemples": [{"titol": "Proposta Gestió GIC 2027", "hores": 1.0}, {"titol": "Doc. Carme F", "hores": 0.75}]}, {"codi": "UID-IGUALTAT", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 1.5, "reg": 1, "pct": 0.7, "exemples": [{"titol": "Reunió híbrida: Comissió Negociadora del V Pla d'Igualdat", "hores": 1.5}]}, {"codi": "USIS-SOST.CS", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 1.5, "reg": 2, "pct": 0.7, "exemples": [{"titol": "Amb Xavi per preparar trobada???", "hores": 1.0}, {"titol": "Reunió amb Xavi (TxT)", "hores": 0.5}]}, {"codi": "USIS-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 1.17, "reg": 2, "pct": 0.5, "exemples": [{"titol": "Doc pressupost CCD", "hores": 0.75}, {"titol": "preparacio reunio Area TIC", "hores": 0.42}]}, {"codi": "GIC-PT.CARELAB", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 0.75, "reg": 1, "pct": 0.3, "exemples": [{"titol": "(Online) Projecte livingLab voluntariat / ecology of care UPC", "hores": 0.75}]}, {"codi": "UM-CASOS", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UM", "hores": 0.75, "reg": 1, "pct": 0.3, "exemples": [{"titol": "Bilbao Berria - Barcelona  (Pack Sorpresa)", "hores": 0.75}]}, {"codi": "USIS-NS.REPTES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 0.75, "reg": 1, "pct": 0.3, "exemples": [{"titol": "Reptes MSF", "hores": 0.75}]}], "mesos": {"2026-09": {"Pendent de classificar": 0.5, "Processos d'Unitat (PU)": 34.34, "Projectes Transversals (PT)": 5.25, "Sindical i Formació": 9.75}, "2026-10": {"Pendent de classificar": 2.75, "Processos d'Unitat (PU)": 53.66, "Projectes Transversals (PT)": 8.17, "Sindical i Formació": 8.75}, "2026-11": {"Pendent de classificar": 3.5, "Processos d'Unitat (PU)": 55.08, "Projectes Transversals (PT)": 5.0, "Sindical i Formació": 7.75}, "2026-12": {"Pendent de classificar": 0.0, "Processos d'Unitat (PU)": 19.16, "Projectes Transversals (PT)": 2.0, "Sindical i Formació": 1.25}}}, {"persona": "Pol Sabaté", "unitat_base": "GIC", "estat": "Complet (V1)", "total_brut": 494.88, "total_imputable": 189.3, "pct_classificat": 100.0, "exclos": false, "unitats": {"CCD": {"hores": 1.0, "reg": 2}, "GIC (Transversal)": {"hores": 57.89, "reg": 74}, "Projectes Transversals (PT)": {"hores": 69.68, "reg": 68}, "Sindical i Formació": {"hores": 3.0, "reg": 2}, "UID": {"hores": 3.5, "reg": 1}, "USIS": {"hores": 54.23, "reg": 49}}, "blocs": {"Processos d'Unitat (PU)": {"hores": 116.62, "reg": 126}, "Projectes Transversals (PT)": {"hores": 69.68, "reg": 68}, "Sindical i Formació": {"hores": 3.0, "reg": 2}}, "subblocs": {"PU · Gestió": {"hores": 60.54, "reg": 70}, "PU · Operatiu": {"hores": 56.08, "reg": 56}, "Projectes Transversals (PT)": {"hores": 69.68, "reg": 68}, "Sindical i Formació": {"hores": 3.0, "reg": 2}}, "codis": [{"codi": "GIC-PT.UNITE", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 56.67, "reg": 52, "pct": 29.9, "exemples": [{"titol": "Unite! Seguiment econòmic ", "hores": 7.0}, {"titol": "Visites estudiants internacionals", "hores": 6.0}, {"titol": "SLO meeting", "hores": 6.0}]}, {"codi": "GIC-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 45.3, "reg": 55, "pct": 23.9, "exemples": [{"titol": "Coordinació Nexus Social", "hores": 12.5}, {"titol": "Reunió Equip Direcció", "hores": 4.0}, {"titol": "Coordinació Outreach", "hores": 4.0}]}, {"codi": "USIS-NS.PARTICIP", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 22.49, "reg": 18, "pct": 11.9, "exemples": [{"titol": "Testeig mapathon", "hores": 4.0}, {"titol": "Fira d'entitats EEBE", "hores": 3.0}, {"titol": "Jornada Alumni", "hores": 2.5}]}, {"codi": "USIS-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 14.74, "reg": 14, "pct": 7.8, "exemples": [{"titol": "Coord SIS", "hores": 9.07}, {"titol": "[USIS] Coord SIS", "hores": 1.58}, {"titol": "Pol / Pol coses de Pols", "hores": 0.75}]}, {"codi": "USIS-NS.CONVO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 11.25, "reg": 11, "pct": 5.9, "exemples": [{"titol": "Seguiment convoc Nexus Social ", "hores": 4.0}, {"titol": "Trobada projectes 1a convo NS", "hores": 2.0}, {"titol": "Presencial - Seguiment convoc Nexus Social ", "hores": 1.5}]}, {"codi": "GIC-COMUNICACIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 10.67, "reg": 16, "pct": 5.6, "exemples": [{"titol": "Repàs butlletí", "hores": 3.0}, {"titol": "Web voluntariat", "hores": 1.5}, {"titol": "Butlletí CS", "hores": 1.0}]}, {"codi": "GIC-PT.CARELAB", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 7.17, "reg": 11, "pct": 3.8, "exemples": [{"titol": "Seguiment voluntariat", "hores": 3.0}, {"titol": "Ofertes voluntariat", "hores": 1.0}, {"titol": "Voluntariat FNB", "hores": 1.0}]}, {"codi": "USIS-NS.REPTES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 4.42, "reg": 4, "pct": 2.3, "exemples": [{"titol": "Sessió reptes", "hores": 2.0}, {"titol": "Projecte Missió 50 litres Barcelona", "hores": 1.0}, {"titol": "Return - sessió de treball i altres", "hores": 1.0}]}, {"codi": "UID-INCLUSIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 3.5, "reg": 1, "pct": 1.8, "exemples": [{"titol": "I Jornada d’Inclusió de l’ETSEIB", "hores": 3.5}]}, {"codi": "GIC-FORMACIO", "bloc": "Sindical i Formació", "unitat_desti": "Sindical i Formació", "hores": 3.0, "reg": 2, "pct": 1.6, "exemples": [{"titol": "Nexus Social - programació del curs (presencial, si podem...)", "hores": 2.0}, {"titol": "Reunió formació genweb", "hores": 1.0}]}, {"codi": "GIC-PT.CONGRES-XICS", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 2.0, "reg": 1, "pct": 1.1, "exemples": [{"titol": "Trobada mixta: Xarxa d'Interlocutors/es de Compromís social", "hores": 2.0}]}, {"codi": "GIC-INNOVACIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 1.92, "reg": 3, "pct": 1.0, "exemples": [{"titol": "[online] Temes compromís social Campus EEBE (Sala A10.47)", "hores": 0.83}, {"titol": "[GIC] [online] Futures workshop (Lola) - Data explration & Wrap-up", "hores": 0.67}, {"titol": "Curriculum social - requeriments inicials", "hores": 0.42}]}, {"codi": "GIC-PT.REUTILITZA", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 1.84, "reg": 2, "pct": 1.0, "exemples": [{"titol": "Seguiment Comissió funcional de Suport TIC a la Comunitat", "hores": 1.84}]}, {"codi": "GIC-PT.LTIEC", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 1.0, "reg": 1, "pct": 0.5, "exemples": [{"titol": "Kaoutar / Eva Web Projecte La teva idea és ciència", "hores": 1.0}]}, {"codi": "GIC-PT.LAB-ESTUDIANTS", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 1.0, "reg": 1, "pct": 0.5, "exemples": [{"titol": "Reunió Student Lab - Calendari 12 mesos 12 causes", "hores": 1.0}]}, {"codi": "USIS-SOST.CR", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 0.83, "reg": 1, "pct": 0.4, "exemples": [{"titol": "Projecte Desenvàs - UPC", "hores": 0.83}]}, {"codi": "USIS-3ABOLA.KPI", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 0.5, "reg": 1, "pct": 0.3, "exemples": [{"titol": "Enviar mail a la Paloma Herrera: nombre d'estudiants en activitats CS", "hores": 0.5}]}, {"codi": "CCD-PROJECTES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "CCD", "hores": 0.5, "reg": 1, "pct": 0.3, "exemples": [{"titol": "Becaris/Fira CCD", "hores": 0.5}]}, {"codi": "CCD-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "CCD", "hores": 0.5, "reg": 1, "pct": 0.3, "exemples": [{"titol": "Inici becària CCD - Piera Di Martino", "hores": 0.5}]}], "mesos": {"2026-09": {"Processos d'Unitat (PU)": 28.32, "Projectes Transversals (PT)": 16.0, "Sindical i Formació": 2.0}, "2026-10": {"Processos d'Unitat (PU)": 40.4, "Projectes Transversals (PT)": 34.84, "Sindical i Formació": 0.0}, "2026-11": {"Processos d'Unitat (PU)": 37.98, "Projectes Transversals (PT)": 16.34, "Sindical i Formació": 1.0}, "2026-12": {"Processos d'Unitat (PU)": 9.92, "Projectes Transversals (PT)": 2.5, "Sindical i Formació": 0.0}}}, {"persona": "Eva Vendrell", "unitat_base": "GIC", "estat": "Complet (V1)", "total_brut": 297.8, "total_imputable": 166.3, "pct_classificat": 99.8, "exclos": false, "unitats": {"CCD": {"hores": 60.33, "reg": 53}, "GIC (Transversal)": {"hores": 36.55, "reg": 47}, "Pendent de classificar": {"hores": 0.25, "reg": 1}, "Projectes Transversals (PT)": {"hores": 21.43, "reg": 18}, "Sindical i Formació": {"hores": 2.0, "reg": 1}, "UID": {"hores": 4.5, "reg": 2}, "USIS": {"hores": 41.24, "reg": 38}}, "blocs": {"Pendent de classificar": {"hores": 0.25, "reg": 1}, "Processos d'Unitat (PU)": {"hores": 142.62, "reg": 140}, "Projectes Transversals (PT)": {"hores": 21.43, "reg": 18}, "Sindical i Formació": {"hores": 2.0, "reg": 1}}, "subblocs": {"PU · Gestió": {"hores": 82.54, "reg": 86}, "PU · Operatiu": {"hores": 60.08, "reg": 54}, "Pendent de classificar": {"hores": 0.25, "reg": 1}, "Projectes Transversals (PT)": {"hores": 21.43, "reg": 18}, "Sindical i Formació": {"hores": 2.0, "reg": 1}}, "codis": [{"codi": "CCD-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "CCD", "hores": 36.0, "reg": 32, "pct": 21.6, "exemples": [{"titol": "Equip CCD+direcció", "hores": 14.0}, {"titol": "Equip petit CCD", "hores": 12.0}, {"titol": "Estratègia Cooperació ", "hores": 4.0}]}, {"codi": "GIC-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 32.3, "reg": 42, "pct": 19.4, "exemples": [{"titol": "Coordinació Nexus Social", "hores": 11.75}, {"titol": "Reunió Equip Direcció", "hores": 4.0}, {"titol": "Reunió equip GIC (quinzenal)", "hores": 3.82}]}, {"codi": "USIS-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 14.24, "reg": 12, "pct": 8.6, "exemples": [{"titol": "Coord SIS", "hores": 9.07}, {"titol": "[USIS] Coord SIS", "hores": 1.58}, {"titol": "Estefania / Eva seguiment execució pressupost CCD", "hores": 1.0}]}, {"codi": "CCD-PROJECTES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "CCD", "hores": 13.83, "reg": 15, "pct": 8.3, "exemples": [{"titol": "Reformulant la cooperació descentralitzada al desenvolupament (CDD) a Catalunya", "hores": 2.0}, {"titol": "EduSalt", "hores": 1.0}, {"titol": "INICI PROJECTE ITSV", "hores": 1.0}]}, {"codi": "USIS-NS.CONVO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 13.0, "reg": 11, "pct": 7.8, "exemples": [{"titol": "Seguiment convoc Nexus Social ", "hores": 4.0}, {"titol": "Trobada projectes 1a convo NS", "hores": 2.0}, {"titol": "Presencial - Seguiment convoc Nexus Social ", "hores": 1.5}]}, {"codi": "CCD-ALIANCES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "CCD", "hores": 10.5, "reg": 6, "pct": 6.3, "exemples": [{"titol": "Taller d’intercanvi de coneixement Reformulant la cooperació descentralitzada al desenvolupament (CDD) a Catalunya, impulsat per l’OCDE i el Departament d'Unió Europea i Acció Exterior.", "hores": 5.0}, {"titol": "Reunió ACCD - UPC Moçambic", "hores": 2.0}, {"titol": "Moçambic UPC - preparació de la reunió CCD-ACCD", "hores": 1.0}]}, {"codi": "GIC-PT.UNITE", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 8.5, "reg": 6, "pct": 5.1, "exemples": [{"titol": "SPACE webinar - Supporting community engagement in higher education: Perspectives from European university alliances. ", "hores": 2.0}, {"titol": "Unite! T1.7 – Expert Teams Meeting", "hores": 1.5}, {"titol": "VIO next meeting October 6", "hores": 1.5}]}, {"codi": "USIS-NS.REPTES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 6.5, "reg": 6, "pct": 3.9, "exemples": [{"titol": "Return - sessió de treball i altres", "hores": 4.5}, {"titol": "Sessió reptes", "hores": 2.0}]}, {"codi": "USIS-NS.PARTICIP", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 5.17, "reg": 6, "pct": 3.1, "exemples": [{"titol": "AUCOOP i Nexus Social", "hores": 1.0}, {"titol": "Comms Nexus Social II", "hores": 1.0}, {"titol": "ParticipantPortal Info", "hores": 1.0}]}, {"codi": "GIC-PT.CONGRES-XICS", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 4.17, "reg": 4, "pct": 2.5, "exemples": [{"titol": "Trobada mixta: Xarxa d'Interlocutors/es de Compromís social", "hores": 2.0}, {"titol": "Silvia / Eva Presentació XICS", "hores": 1.0}, {"titol": "Preparació congrés de compromís social i cultura 2027 UPC", "hores": 0.67}]}, {"codi": "GIC-INNOVACIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 3.5, "reg": 4, "pct": 2.1, "exemples": [{"titol": "CCD+direcció: monogràfic tema impacte", "hores": 1.0}, {"titol": "GTImpacte_CCD", "hores": 1.0}, {"titol": "[online] Temes compromís social Campus EEBE (Sala A10.47)", "hores": 0.83}]}, {"codi": "UID-INCLUSIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 3.5, "reg": 1, "pct": 2.1, "exemples": [{"titol": "I Jornada d’Inclusió de l’ETSEIB", "hores": 3.5}]}, {"codi": "GIC-PT.LTIEC", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 2.67, "reg": 3, "pct": 1.6, "exemples": [{"titol": "Kaoutar / Eva Web Projecte La teva idea és ciència", "hores": 1.0}, {"titol": "LTIEC. UPC-ISocial coordinació", "hores": 1.0}, {"titol": "[online] Projecte La teva idea és ciència", "hores": 0.67}]}, {"codi": "GIC-PT.SINTROPIA", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 2.5, "reg": 1, "pct": 1.5, "exemples": [{"titol": "Jornada sobre risc psicosocial", "hores": 2.5}]}, {"codi": "GIC-FORMACIO", "bloc": "Sindical i Formació", "unitat_desti": "Sindical i Formació", "hores": 2.0, "reg": 1, "pct": 1.2, "exemples": [{"titol": "Nexus Social - programació del curs (presencial, si podem...)", "hores": 2.0}]}, {"codi": "GIC-PT.REUTILITZA", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 1.84, "reg": 2, "pct": 1.1, "exemples": [{"titol": "Seguiment Comissió funcional de Suport TIC a la Comunitat", "hores": 1.84}]}, {"codi": "USIS-3ABOLA.MEMORIES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 1.83, "reg": 2, "pct": 1.1, "exemples": [{"titol": "Maquetació informe Nexus social", "hores": 1.0}, {"titol": "Convocatòria Nexus Social + Memòria", "hores": 0.83}]}, {"codi": "GIC-PT.CARELAB", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 1.75, "reg": 2, "pct": 1.1, "exemples": [{"titol": "Voluntariat FNB", "hores": 1.0}, {"titol": "(Online) Projecte livingLab voluntariat / ecology of care UPC", "hores": 0.75}]}, {"codi": "UID-IGUALTAT", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 1.0, "reg": 1, "pct": 0.6, "exemples": [{"titol": "Manal Tamimi (Dones en Lluita)", "hores": 1.0}]}, {"codi": "GIC-COMUNICACIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 0.75, "reg": 1, "pct": 0.5, "exemples": [{"titol": "Webs portals i altres maldecaps", "hores": 0.75}]}, {"codi": "USIS-3ABOLA.KPI", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 0.5, "reg": 1, "pct": 0.3, "exemples": [{"titol": "Enviar mail a la Paloma Herrera: nombre d'estudiants en activitats CS", "hores": 0.5}]}, {"codi": "PENDENT_CLASSIFICAR", "bloc": "Pendent de classificar", "unitat_desti": "Pendent de classificar", "hores": 0.25, "reg": 1, "pct": 0.2, "exemples": [{"titol": "trucar IVET Ferrer", "hores": 0.25}]}], "mesos": {"2026-09": {"Pendent de classificar": 0.0, "Processos d'Unitat (PU)": 31.48, "Projectes Transversals (PT)": 1.5, "Sindical i Formació": 2.0}, "2026-10": {"Pendent de classificar": 0.0, "Processos d'Unitat (PU)": 42.24, "Projectes Transversals (PT)": 9.59, "Sindical i Formació": 0.0}, "2026-11": {"Pendent de classificar": 0.25, "Processos d'Unitat (PU)": 52.9, "Projectes Transversals (PT)": 7.17, "Sindical i Formació": 0.0}, "2026-12": {"Pendent de classificar": 0.0, "Processos d'Unitat (PU)": 16.0, "Projectes Transversals (PT)": 3.17, "Sindical i Formació": 0.0}}}, {"persona": "Mireia Romero", "unitat_base": "GIC", "estat": "Complet (V1)", "total_brut": 239.84, "total_imputable": 162.34, "pct_classificat": 96.6, "exclos": false, "unitats": {"GIC (Transversal)": {"hores": 69.51, "reg": 72}, "Pendent de classificar": {"hores": 5.5, "reg": 6}, "Projectes Transversals (PT)": {"hores": 4.34, "reg": 4}, "Sindical i Formació": {"hores": 21.5, "reg": 16}, "UID": {"hores": 54.74, "reg": 45}, "UM": {"hores": 1.75, "reg": 3}, "USIS": {"hores": 5.0, "reg": 6}}, "blocs": {"Pendent de classificar": {"hores": 5.5, "reg": 6}, "Processos d'Unitat (PU)": {"hores": 131.0, "reg": 126}, "Projectes Transversals (PT)": {"hores": 4.34, "reg": 4}, "Sindical i Formació": {"hores": 21.5, "reg": 16}}, "subblocs": {"PU · Gestió": {"hores": 75.26, "reg": 87}, "PU · Operatiu": {"hores": 55.74, "reg": 39}, "Pendent de classificar": {"hores": 5.5, "reg": 6}, "Projectes Transversals (PT)": {"hores": 4.34, "reg": 4}, "Sindical i Formació": {"hores": 21.5, "reg": 16}}, "codis": [{"codi": "GIC-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 59.51, "reg": 67, "pct": 36.7, "exemples": [{"titol": "Equip Base", "hores": 15.36}, {"titol": "Coordinació UID (Anna-Mireia)", "hores": 13.75}, {"titol": "Reunió Equip Direcció", "hores": 4.0}]}, {"codi": "UID-INCLUSIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 37.74, "reg": 24, "pct": 23.2, "exemples": [{"titol": "Meetup Inclusió 2026-27 - Sessió 3 Preparació d'exàmens", "hores": 4.5}, {"titol": "Meetup Inclusió 2026-27 - Sessió 4 Habilitats Socials i Treballs en Grup", "hores": 4.5}, {"titol": "Meetup Inclusió 2026-27 - Sessió 1  Presentació: Inici Meetup i ens coneixem", "hores": 4.5}]}, {"codi": "GIC-SINDICAL", "bloc": "Sindical i Formació", "unitat_desti": "Sindical i Formació", "hores": 19.5, "reg": 14, "pct": 12.0, "exemples": [{"titol": "Reunió prèvia Junta", "hores": 2.5}, {"titol": "Intersindical", "hores": 2.0}, {"titol": "Plenari J-PTGAS", "hores": 2.0}]}, {"codi": "UID-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 12.5, "reg": 16, "pct": 7.7, "exemples": [{"titol": "Reunió UID", "hores": 10.5}, {"titol": "REUNIÓ INFORMATIVA DISTRIBUCIÓ I GESTIÓ DELS FONS PECVG 2027", "hores": 1.0}, {"titol": "Reunió equip UID", "hores": 1.0}]}, {"codi": "GIC-COORDINACIO-UPC", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 10.0, "reg": 5, "pct": 6.2, "exemples": [{"titol": "Tribunal 184-65 (reunió telemàtica) Cap Unitat Suport a la Recerca i TRR UTGCM", "hores": 4.5}, {"titol": "Tribunal 184-65 (reunió presencial) Cap Unitat Suport a la Recerca i TRR UTGCM", "hores": 4.0}, {"titol": "Revisió dels processos transversals de l’SGIQ marc de la UPC - 2026", "hores": 1.5}]}, {"codi": "PENDENT_CLASSIFICAR", "bloc": "Pendent de classificar", "unitat_desti": "Pendent de classificar", "hores": 5.5, "reg": 6, "pct": 3.4, "exemples": [{"titol": "Tasques", "hores": 1.5}, {"titol": "Còpies", "hores": 1.0}, {"titol": "Formularis i trucades", "hores": 1.0}]}, {"codi": "UID-IGUALTAT", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 3.5, "reg": 4, "pct": 2.2, "exemples": [{"titol": "Seguiment I Pla Diversitat", "hores": 1.0}, {"titol": "Society of Women Engineers", "hores": 1.0}, {"titol": "Circuit igualtat ETSETB", "hores": 0.75}]}, {"codi": "USIS-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 3.25, "reg": 4, "pct": 2.0, "exemples": [{"titol": "Pressupost UID-UM", "hores": 1.0}, {"titol": "Pressupost UM i UID", "hores": 1.0}, {"titol": "Esteban / Mireia", "hores": 0.75}]}, {"codi": "GIC-FORMACIO", "bloc": "Sindical i Formació", "unitat_desti": "Sindical i Formació", "hores": 2.0, "reg": 2, "pct": 1.2, "exemples": [{"titol": "Ajuts a la residència curs 26/27", "hores": 1.0}, {"titol": "Imprimir llistat assistents formació EEBE ", "hores": 1.0}]}, {"codi": "GIC-PT.CONGRES-XICS", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 2.0, "reg": 1, "pct": 1.2, "exemples": [{"titol": "Trobada mixta: Xarxa d'Interlocutors/es de Compromís social", "hores": 2.0}]}, {"codi": "GIC-PT.REUTILITZA", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 1.84, "reg": 2, "pct": 1.1, "exemples": [{"titol": "Seguiment Comissió funcional de Suport TIC a la Comunitat", "hores": 1.84}]}, {"codi": "UM-CASOS", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UM", "hores": 1.75, "reg": 3, "pct": 1.1, "exemples": [{"titol": "Anna Carretero / Mireia - compres sala mediació", "hores": 0.75}, {"titol": "Mediació", "hores": 0.5}, {"titol": "Sala Mediació compra", "hores": 0.5}]}, {"codi": "USIS-SOST.CS", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 1.75, "reg": 2, "pct": 1.1, "exemples": [{"titol": "Anna / Mireia - UID", "hores": 1.0}, {"titol": "Anna / Mireia - Pla Formació conveni", "hores": 0.75}]}, {"codi": "UID-BENESTAR", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 1.0, "reg": 1, "pct": 0.6, "exemples": [{"titol": "Aplicatiu SOP", "hores": 1.0}]}, {"codi": "GIC-PT.25N", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 0.5, "reg": 1, "pct": 0.3, "exemples": [{"titol": "material 25N i webs", "hores": 0.5}]}], "mesos": {"2026-09": {"Pendent de classificar": 3.0, "Processos d'Unitat (PU)": 36.51, "Projectes Transversals (PT)": 0.0, "Sindical i Formació": 5.5}, "2026-10": {"Pendent de classificar": 2.0, "Processos d'Unitat (PU)": 47.84, "Projectes Transversals (PT)": 3.42, "Sindical i Formació": 4.5}, "2026-11": {"Pendent de classificar": 0.5, "Processos d'Unitat (PU)": 36.99, "Projectes Transversals (PT)": 0.92, "Sindical i Formació": 8.0}, "2026-12": {"Pendent de classificar": 0.0, "Processos d'Unitat (PU)": 9.66, "Projectes Transversals (PT)": 0.0, "Sindical i Formació": 3.5}}}, {"persona": "Júlia Flores", "unitat_base": "UID", "estat": "Complet (V1)", "total_brut": 335.96, "total_imputable": 154.84, "pct_classificat": 95.3, "exclos": false, "unitats": {"GIC (Transversal)": {"hores": 16.4, "reg": 21}, "Pendent de classificar": {"hores": 7.25, "reg": 10}, "Projectes Transversals (PT)": {"hores": 64.1, "reg": 58}, "Sindical i Formació": {"hores": 2.0, "reg": 2}, "UID": {"hores": 63.84, "reg": 71}, "UM": {"hores": 0.75, "reg": 1}, "USIS": {"hores": 0.5, "reg": 1}}, "blocs": {"Pendent de classificar": {"hores": 7.25, "reg": 10}, "Processos d'Unitat (PU)": {"hores": 81.49, "reg": 94}, "Projectes Transversals (PT)": {"hores": 64.1, "reg": 58}, "Sindical i Formació": {"hores": 2.0, "reg": 2}}, "subblocs": {"PU · Gestió": {"hores": 43.65, "reg": 55}, "PU · Operatiu": {"hores": 37.84, "reg": 39}, "Pendent de classificar": {"hores": 7.25, "reg": 10}, "Projectes Transversals (PT)": {"hores": 64.1, "reg": 58}, "Sindical i Formació": {"hores": 2.0, "reg": 2}}, "codis": [{"codi": "UID-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 27.25, "reg": 34, "pct": 17.6, "exemples": [{"titol": "Reunió Benes", "hores": 10.5}, {"titol": "Reunió UID", "hores": 10.5}, {"titol": "Valoracions tallers", "hores": 1.5}]}, {"codi": "GIC-PT.SINTROPIA", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 25.25, "reg": 16, "pct": 16.3, "exemples": [{"titol": "Posdcast cercle de sintropia", "hores": 4.0}, {"titol": "Jornada benestar laboral", "hores": 3.5}, {"titol": "Ensayo podcast ", "hores": 2.5}]}, {"codi": "UID-INCLUSIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 21.09, "reg": 19, "pct": 13.6, "exemples": [{"titol": "I Jornada d’Inclusió de l’ETSEIB", "hores": 3.5}, {"titol": "(Cancel·lada)Trobada presencial: PROMETEUS - UPC", "hores": 2.0}, {"titol": "Preparació reunió EBEE ", "hores": 2.0}]}, {"codi": "GIC-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 16.4, "reg": 21, "pct": 10.6, "exemples": [{"titol": "Reunió Equip Direcció", "hores": 4.0}, {"titol": "Reunió equip GIC (quinzenal)", "hores": 3.82}, {"titol": "Estefania / Júlia", "hores": 2.0}]}, {"codi": "GIC-PT.USCAT", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 13.5, "reg": 14, "pct": 8.7, "exemples": [{"titol": "Reunió tècnica Xarxa Us.cat", "hores": 2.0}, {"titol": "Reunió Xarxa catalana d'universitats saludables (Xarxa Us.cat)", "hores": 1.83}, {"titol": "Lliurament Premis promoció de la salut Xarxa Us.cat", "hores": 1.5}]}, {"codi": "UID-IGUALTAT", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 10.25, "reg": 11, "pct": 6.6, "exemples": [{"titol": "Reunió presencial Accions igualtat FME", "hores": 2.0}, {"titol": "Agenda escolar 2027-28 Llunna", "hores": 1.0}, {"titol": "Entrevista estudi CIC. UPC (Anna Bernat + Julia Flores)", "hores": 1.0}]}, {"codi": "GIC-PT.25N", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 9.5, "reg": 7, "pct": 6.1, "exemples": [{"titol": "25N ETSAV", "hores": 4.5}, {"titol": "Obertura urna 25N", "hores": 1.0}, {"titol": "Reunió organització 25N", "hores": 1.0}]}, {"codi": "PENDENT_CLASSIFICAR", "bloc": "Pendent de classificar", "unitat_desti": "Pendent de classificar", "hores": 7.25, "reg": 10, "pct": 4.7, "exemples": [{"titol": "Repaso material ", "hores": 1.5}, {"titol": "GIC + ESEIAAT. ", "hores": 1.0}, {"titol": "Jornada 3/11", "hores": 1.0}]}, {"codi": "UID-BENESTAR", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 5.25, "reg": 7, "pct": 3.4, "exemples": [{"titol": "Escola de Salut - Cercle 5", "hores": 1.0}, {"titol": "TALLERS OASI ", "hores": 1.0}, {"titol": "Anna / Júlia Informes SOP", "hores": 0.75}]}, {"codi": "GIC-PT.COPES", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 5.01, "reg": 8, "pct": 3.2, "exemples": [{"titol": "Presentació projecte copes menstruals (assignatura recerca acció)", "hores": 1.0}, {"titol": "Reunió projecte lavabos UPC - Salut menstrual (amb escoles)", "hores": 1.0}, {"titol": "Reunió projecte lavabos UPC - Salut menstrual ", "hores": 0.75}]}, {"codi": "GIC-PT.UNITE", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 3.25, "reg": 5, "pct": 2.1, "exemples": [{"titol": "Welcome Ceremony Escola de Doctorat", "hores": 1.33}, {"titol": "Preparar presentació estudiants internacionals", "hores": 1.0}, {"titol": "Presentació Unite! + GIC a international students", "hores": 0.5}]}, {"codi": "GIC-PT.CONGRES-XICS", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 2.67, "reg": 2, "pct": 1.7, "exemples": [{"titol": "Trobada mixta: Xarxa d'Interlocutors/es de Compromís social", "hores": 2.0}, {"titol": "Preparació congrés de compromís social i cultura 2027 UPC", "hores": 0.67}]}, {"codi": "GIC-PT.PROU-PAE", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 2.5, "reg": 3, "pct": 1.6, "exemples": [{"titol": "PAE PROU 3a sessió", "hores": 1.0}, {"titol": "Repte Prou Telecos", "hores": 1.0}, {"titol": "Telecos Repte PROU 2a sprint", "hores": 0.5}]}, {"codi": "GIC-FORMACIO", "bloc": "Sindical i Formació", "unitat_desti": "Sindical i Formació", "hores": 2.0, "reg": 2, "pct": 1.3, "exemples": [{"titol": "Ajuts a la residència curs 26/27", "hores": 1.0}, {"titol": "Properes dates del Curs de Benestar Emocional", "hores": 1.0}]}, {"codi": "GIC-PT.8M", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 1.0, "reg": 1, "pct": 0.6, "exemples": [{"titol": "8M", "hores": 1.0}]}, {"codi": "GIC-PT.CARELAB", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 0.75, "reg": 1, "pct": 0.5, "exemples": [{"titol": "(Online) Projecte livingLab voluntariat / ecology of care UPC", "hores": 0.75}]}, {"codi": "UM-CASOS", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UM", "hores": 0.75, "reg": 1, "pct": 0.5, "exemples": [{"titol": "Cercle formatiu Mediació/Benestar_SDP", "hores": 0.75}]}, {"codi": "GIC-PT.LTIEC", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 0.67, "reg": 1, "pct": 0.4, "exemples": [{"titol": "[online] Projecte La teva idea és ciència", "hores": 0.67}]}, {"codi": "USIS-NS.REPTES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 0.5, "reg": 1, "pct": 0.3, "exemples": [{"titol": "Repte assignatura recerca acció", "hores": 0.5}]}], "mesos": {"2026-09": {"Pendent de classificar": 2.33, "Processos d'Unitat (PU)": 29.84, "Projectes Transversals (PT)": 9.42, "Sindical i Formació": 1.0}, "2026-10": {"Pendent de classificar": 3.75, "Processos d'Unitat (PU)": 28.66, "Projectes Transversals (PT)": 16.1, "Sindical i Formació": 0.0}, "2026-11": {"Pendent de classificar": 0.67, "Processos d'Unitat (PU)": 14.66, "Projectes Transversals (PT)": 31.83, "Sindical i Formació": 1.0}, "2026-12": {"Pendent de classificar": 0.5, "Processos d'Unitat (PU)": 8.33, "Projectes Transversals (PT)": 6.75, "Sindical i Formació": 0.0}}}, {"persona": "Anna Tor", "unitat_base": "CCD", "estat": "Complet (V1)", "total_brut": 138.23, "total_imputable": 126.98, "pct_classificat": 96.8, "exclos": false, "unitats": {"CCD": {"hores": 56.33, "reg": 49}, "GIC (Transversal)": {"hores": 34.15, "reg": 30}, "Pendent de classificar": {"hores": 4.0, "reg": 6}, "Projectes Transversals (PT)": {"hores": 2.0, "reg": 1}, "Sindical i Formació": {"hores": 30.5, "reg": 12}}, "blocs": {"Pendent de classificar": {"hores": 4.0, "reg": 6}, "Processos d'Unitat (PU)": {"hores": 90.48, "reg": 79}, "Projectes Transversals (PT)": {"hores": 2.0, "reg": 1}, "Sindical i Formació": {"hores": 30.5, "reg": 12}}, "subblocs": {"PU · Gestió": {"hores": 61.4, "reg": 55}, "PU · Operatiu": {"hores": 29.08, "reg": 24}, "Pendent de classificar": {"hores": 4.0, "reg": 6}, "Projectes Transversals (PT)": {"hores": 2.0, "reg": 1}, "Sindical i Formació": {"hores": 30.5, "reg": 12}}, "codis": [{"codi": "CCD-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "CCD", "hores": 37.5, "reg": 33, "pct": 29.5, "exemples": [{"titol": "Equip CCD+direcció", "hores": 14.0}, {"titol": "Equip petit CCD", "hores": 12.0}, {"titol": "Estratègia Cooperació ", "hores": 4.0}]}, {"codi": "GIC-FORMACIO", "bloc": "Sindical i Formació", "unitat_desti": "Sindical i Formació", "hores": 30.5, "reg": 12, "pct": 24.0, "exemples": [{"titol": "Curs d'Optimització i Gestió Eficient de Gmail", "hores": 8.5}, {"titol": "Formació Presencial: Sessió2_Formació per desenvolupar formacions_Ed3", "hores": 4.0}, {"titol": " Formació Síncrona_ed3_s1: Eines per formadors/es en línea", "hores": 3.0}]}, {"codi": "GIC-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 23.9, "reg": 22, "pct": 18.8, "exemples": [{"titol": " Cooperación Decolonial para Universidades", "hores": 9.0}, {"titol": "Reunió Equip Direcció", "hores": 4.0}, {"titol": "Reunió equip GIC (quinzenal)", "hores": 3.82}]}, {"codi": "CCD-PROJECTES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "CCD", "hores": 13.83, "reg": 13, "pct": 10.9, "exemples": [{"titol": "Innova Global", "hores": 3.0}, {"titol": "CLUSTER", "hores": 2.0}, {"titol": "CLUSTER WG SSA - Discussion on CLUSTER Strategic Projects", "hores": 1.0}]}, {"codi": "GIC-COMUNICACIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 9.5, "reg": 7, "pct": 7.5, "exemples": [{"titol": "Les teves idees en imatges, amb Canva ", "hores": 2.5}, {"titol": "Convocatòria Síncrona: Les teves idees en imatges, amb Canva", "hores": 2.0}, {"titol": "FSG/0712 - Disseny de continguts gràfics amb CANVA", "hores": 2.0}]}, {"codi": "CCD-ALIANCES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "CCD", "hores": 5.0, "reg": 3, "pct": 3.9, "exemples": [{"titol": "Secretaría Iberoamericana", "hores": 3.0}, {"titol": "Uniact!", "hores": 1.0}, {"titol": "Visita ACCD_20 octubre", "hores": 1.0}]}, {"codi": "PENDENT_CLASSIFICAR", "bloc": "Pendent de classificar", "unitat_desti": "Pendent de classificar", "hores": 4.0, "reg": 6, "pct": 3.2, "exemples": [{"titol": "Meet", "hores": 2.0}, {"titol": "Servei biblioteques", "hores": 0.75}, {"titol": "Cafè", "hores": 0.5}]}, {"codi": "GIC-PT.CONGRES-XICS", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 2.0, "reg": 1, "pct": 1.6, "exemples": [{"titol": "Trobada mixta: Xarxa d'Interlocutors/es de Compromís social", "hores": 2.0}]}, {"codi": "GIC-COORDINACIO-UPC", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 0.75, "reg": 1, "pct": 0.6, "exemples": [{"titol": "Doc. Carme F", "hores": 0.75}]}], "mesos": {"2026-09": {"Pendent de classificar": 0.0, "Processos d'Unitat (PU)": 17.33, "Projectes Transversals (PT)": 0.0, "Sindical i Formació": 17.0}, "2026-10": {"Pendent de classificar": 2.0, "Processos d'Unitat (PU)": 33.41, "Projectes Transversals (PT)": 2.0, "Sindical i Formació": 4.0}, "2026-11": {"Pendent de classificar": 2.0, "Processos d'Unitat (PU)": 27.41, "Projectes Transversals (PT)": 0.0, "Sindical i Formació": 9.5}, "2026-12": {"Pendent de classificar": 0.0, "Processos d'Unitat (PU)": 12.33, "Projectes Transversals (PT)": 0.0, "Sindical i Formació": 0.0}}}, {"persona": "Estefania Pérez Rueda", "unitat_base": "GIC", "estat": "Complet (V1)", "total_brut": 127.11, "total_imputable": 108.11, "pct_classificat": 99.5, "exclos": false, "unitats": {"CCD": {"hores": 36.5, "reg": 32}, "GIC (Transversal)": {"hores": 48.61, "reg": 59}, "Pendent de classificar": {"hores": 0.5, "reg": 1}, "Projectes Transversals (PT)": {"hores": 7.0, "reg": 2}, "Sindical i Formació": {"hores": 5.0, "reg": 2}, "UID": {"hores": 2.75, "reg": 3}, "USIS": {"hores": 7.75, "reg": 7}}, "blocs": {"Pendent de classificar": {"hores": 0.5, "reg": 1}, "Processos d'Unitat (PU)": {"hores": 95.61, "reg": 101}, "Projectes Transversals (PT)": {"hores": 7.0, "reg": 2}, "Sindical i Formació": {"hores": 5.0, "reg": 2}}, "subblocs": {"PU · Gestió": {"hores": 84.36, "reg": 90}, "PU · Operatiu": {"hores": 11.25, "reg": 11}, "Pendent de classificar": {"hores": 0.5, "reg": 1}, "Projectes Transversals (PT)": {"hores": 7.0, "reg": 2}, "Sindical i Formació": {"hores": 5.0, "reg": 2}}, "codis": [{"codi": "GIC-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 44.61, "reg": 54, "pct": 41.3, "exemples": [{"titol": "Equip Base", "hores": 19.96}, {"titol": "Reunió Equip Direcció", "hores": 4.0}, {"titol": "Reunió equip GIC (quinzenal)", "hores": 3.82}]}, {"codi": "CCD-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "CCD", "hores": 35.0, "reg": 30, "pct": 32.4, "exemples": [{"titol": "Equip CCD+direcció", "hores": 13.0}, {"titol": "Equip petit CCD", "hores": 12.0}, {"titol": "Estratègia Cooperació ", "hores": 4.0}]}, {"codi": "GIC-FORMACIO", "bloc": "Sindical i Formació", "unitat_desti": "Sindical i Formació", "hores": 5.0, "reg": 2, "pct": 4.6, "exemples": [{"titol": "Convocatòria PRESENCIAL: Formació Fiscal 2026 – Nivell 1 - ed 2", "hores": 4.0}, {"titol": "Inici Curs SAP", "hores": 1.0}]}, {"codi": "GIC-PT.25N", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 5.0, "reg": 1, "pct": 4.6, "exemples": [{"titol": "25N ETSAV", "hores": 5.0}]}, {"codi": "USIS-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 4.75, "reg": 6, "pct": 4.4, "exemples": [{"titol": "Esteban / Estefania", "hores": 1.5}, {"titol": "Esteban/Estefania", "hores": 1.0}, {"titol": "Estefania / Eva seguiment execució pressupost CCD", "hores": 1.0}]}, {"codi": "USIS-NS.PARTICIP", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 3.0, "reg": 1, "pct": 2.8, "exemples": [{"titol": "Fira d'entitats EEBE", "hores": 3.0}]}, {"codi": "GIC-INNOVACIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 2.0, "reg": 2, "pct": 1.8, "exemples": [{"titol": "CCD+direcció: monogràfic tema impacte", "hores": 1.0}, {"titol": "GTImpacte_CCD", "hores": 1.0}]}, {"codi": "GIC-PT.CONGRES-XICS", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 2.0, "reg": 1, "pct": 1.8, "exemples": [{"titol": "Trobada mixta: Xarxa d'Interlocutors/es de Compromís social", "hores": 2.0}]}, {"codi": "CCD-PROJECTES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "CCD", "hores": 1.5, "reg": 2, "pct": 1.4, "exemples": [{"titol": "Projectes CCD a DRAC", "hores": 1.0}, {"titol": "Becaris/Fira CCD", "hores": 0.5}]}, {"codi": "GIC-COMUNICACIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 1.5, "reg": 2, "pct": 1.4, "exemples": [{"titol": "Web CCD", "hores": 1.5}]}, {"codi": "UID-INCLUSIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 1.5, "reg": 1, "pct": 1.4, "exemples": [{"titol": "Buidatge Beca Residència", "hores": 1.5}]}, {"codi": "UID-IGUALTAT", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 1.25, "reg": 2, "pct": 1.2, "exemples": [{"titol": "Exposició itinerant \"Imatges del Sud Global\"", "hores": 0.75}, {"titol": "PIMPAMPUM", "hores": 0.5}]}, {"codi": "GIC-COORDINACIO-UPC", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 0.5, "reg": 1, "pct": 0.5, "exemples": [{"titol": "marcs rectorat", "hores": 0.5}]}, {"codi": "PENDENT_CLASSIFICAR", "bloc": "Pendent de classificar", "unitat_desti": "Pendent de classificar", "hores": 0.5, "reg": 1, "pct": 0.5, "exemples": [{"titol": "Creditor Dron", "hores": 0.5}]}], "mesos": {"2026-09": {"Pendent de classificar": 0.5, "Processos d'Unitat (PU)": 26.68, "Projectes Transversals (PT)": 0.0, "Sindical i Formació": 1.0}, "2026-10": {"Pendent de classificar": 0.0, "Processos d'Unitat (PU)": 30.34, "Projectes Transversals (PT)": 2.0, "Sindical i Formació": 4.0}, "2026-11": {"Pendent de classificar": 0.0, "Processos d'Unitat (PU)": 29.84, "Projectes Transversals (PT)": 5.0, "Sindical i Formació": 0.0}, "2026-12": {"Pendent de classificar": 0.0, "Processos d'Unitat (PU)": 8.75, "Projectes Transversals (PT)": 0.0, "Sindical i Formació": 0.0}}}, {"persona": "Anna Martínez Prats", "unitat_base": "GIC", "estat": "Integrat V2 (Calendar)", "total_brut": 125.39, "total_imputable": 95.39, "pct_classificat": 100.0, "exclos": false, "unitats": {"GIC (Transversal)": {"hores": 20.41, "reg": 29}, "Projectes Transversals (PT)": {"hores": 2.0, "reg": 1}, "USIS": {"hores": 72.98, "reg": 79}}, "blocs": {"Processos d'Unitat (PU)": {"hores": 93.39, "reg": 108}, "Projectes Transversals (PT)": {"hores": 2.0, "reg": 1}}, "subblocs": {"PU · Gestió": {"hores": 27.9, "reg": 33}, "PU · Operatiu": {"hores": 65.49, "reg": 75}, "Projectes Transversals (PT)": {"hores": 2.0, "reg": 1}}, "codis": [{"codi": "USIS-SOST.CS", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 37.08, "reg": 54, "pct": 38.9, "exemples": [{"titol": "Jornada AMB Planificar la intermodalitat", "hores": 2.0}, {"titol": "Som Mobilitat - UPC", "hores": 1.58}, {"titol": "Reunió híbrida: Comissió negociadora del Pla de Mobilitat Sostenible", "hores": 1.5}]}, {"codi": "GIC-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 17.25, "reg": 26, "pct": 18.1, "exemples": [{"titol": "Despatx UPC Sostenible", "hores": 4.85}, {"titol": "Reunió Equip Direcció", "hores": 4.0}, {"titol": "Reunió equip GIC (quinzenal)", "hores": 3.82}]}, {"codi": "USIS-NS.REPTES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 11.0, "reg": 10, "pct": 11.5, "exemples": [{"titol": "Projecte Sensellarisme UPC - Reunions setmanals", "hores": 9.0}, {"titol": "Projecte Sensellarisme UPC - AVUI PRESENCIAL C3-304", "hores": 2.0}]}, {"codi": "USIS-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 10.65, "reg": 7, "pct": 11.2, "exemples": [{"titol": "Coord SIS", "hores": 9.07}, {"titol": "[USIS] Coord SIS", "hores": 1.58}]}, {"codi": "USIS-SOST.AC", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 6.5, "reg": 2, "pct": 6.8, "exemples": [{"titol": "Curs Mobility for Elderly", "hores": 5.0}, {"titol": "Jornada 1: mesures de reducció d'emissions - Programa d'acords voluntaris", "hores": 1.5}]}, {"codi": "USIS-SOST.CL", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 4.0, "reg": 3, "pct": 4.2, "exemples": [{"titol": "Reunión virtual del GT de Movilidad de CRUE-Sostenibilidad", "hores": 2.0}, {"titol": "CIC Sostenibilitat", "hores": 1.0}, {"titol": "Revisió Pla", "hores": 1.0}]}, {"codi": "GIC-COORDINACIO-UPC", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 2.66, "reg": 2, "pct": 2.8, "exemples": [{"titol": "Junta PTGAS", "hores": 1.83}, {"titol": "Reunio amb la Vra", "hores": 0.83}]}, {"codi": "GIC-PT.CONGRES-XICS", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 2.0, "reg": 1, "pct": 2.1, "exemples": [{"titol": "Trobada mixta: Xarxa d'Interlocutors/es de Compromís social", "hores": 2.0}]}, {"codi": "USIS-NS.PARTICIP", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 1.75, "reg": 1, "pct": 1.8, "exemples": [{"titol": "Projecte Vincle digital", "hores": 1.75}]}, {"codi": "USIS-3ABOLA.MEMORIES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 1.0, "reg": 1, "pct": 1.0, "exemples": [{"titol": "Acabar informe Carpooling", "hores": 1.0}]}, {"codi": "USIS-SOST.CR", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 1.0, "reg": 1, "pct": 1.0, "exemples": [{"titol": "PDE UB i UPC", "hores": 1.0}]}, {"codi": "GIC-INNOVACIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 0.5, "reg": 1, "pct": 0.5, "exemples": [{"titol": "Projecte INNOVAE - Miquel Anna Biel", "hores": 0.5}]}], "mesos": {"2026-09": {"Processos d'Unitat (PU)": 20.5, "Projectes Transversals (PT)": 0.0}, "2026-10": {"Processos d'Unitat (PU)": 37.98, "Projectes Transversals (PT)": 2.0}, "2026-11": {"Processos d'Unitat (PU)": 30.91, "Projectes Transversals (PT)": 0.0}, "2026-12": {"Processos d'Unitat (PU)": 4.0, "Projectes Transversals (PT)": 0.0}}}, {"persona": "silvia Ecua", "unitat_base": "GIC", "estat": "Complet (V1)", "total_brut": 96.64, "total_imputable": 92.64, "pct_classificat": 99.5, "exclos": false, "unitats": {"GIC (Transversal)": {"hores": 65.57, "reg": 78}, "Pendent de classificar": {"hores": 0.5, "reg": 1}, "Projectes Transversals (PT)": {"hores": 5.75, "reg": 8}, "Sindical i Formació": {"hores": 1.0, "reg": 1}, "UID": {"hores": 0.75, "reg": 2}, "UM": {"hores": 1.5, "reg": 3}, "USIS": {"hores": 17.57, "reg": 12}}, "blocs": {"Pendent de classificar": {"hores": 0.5, "reg": 1}, "Processos d'Unitat (PU)": {"hores": 85.39, "reg": 95}, "Projectes Transversals (PT)": {"hores": 5.75, "reg": 8}, "Sindical i Formació": {"hores": 1.0, "reg": 1}}, "subblocs": {"PU · Gestió": {"hores": 18.0, "reg": 26}, "PU · Operatiu": {"hores": 67.39, "reg": 69}, "Pendent de classificar": {"hores": 0.5, "reg": 1}, "Projectes Transversals (PT)": {"hores": 5.75, "reg": 8}, "Sindical i Formació": {"hores": 1.0, "reg": 1}}, "codis": [{"codi": "GIC-COMUNICACIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 45.32, "reg": 49, "pct": 48.9, "exemples": [{"titol": "RS* WEB EEBE", "hores": 10.75}, {"titol": "Web gri", "hores": 7.0}, {"titol": "UPCArts. Tecnologia [in]visible", "hores": 3.83}]}, {"codi": "GIC-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 18.0, "reg": 26, "pct": 19.4, "exemples": [{"titol": "Reunió Equip Direcció", "hores": 4.0}, {"titol": "Reunió equip GIC (quinzenal)", "hores": 3.82}, {"titol": "Despatx Silvia E-Didac", "hores": 2.01}]}, {"codi": "USIS-SOST.CR", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 8.83, "reg": 1, "pct": 9.5, "exemples": [{"titol": "REC", "hores": 8.83}]}, {"codi": "USIS-SOST.CS", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 2.91, "reg": 5, "pct": 3.1, "exemples": [{"titol": "Encàrrec mobilitat Tàndem", "hores": 0.83}, {"titol": "Didac / Oriol (presencial) migració UPC sostenible", "hores": 0.75}, {"titol": "Comunicació/senyalització serveis de mobilitat", "hores": 0.5}]}, {"codi": "GIC-INNOVACIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 2.25, "reg": 3, "pct": 2.4, "exemples": [{"titol": "Reunió virtual/presencial Passaport UPC", "hores": 1.0}, {"titol": " Reunió presencial de seguiment Curriculum", "hores": 0.75}, {"titol": "Reunió Silvia/Maria/Jordi. Base de dades de recursos educativos TL_SEEDS", "hores": 0.5}]}, {"codi": "USIS-NS.CONVO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 2.0, "reg": 2, "pct": 2.2, "exemples": [{"titol": "Landing convocatòria nexus social", "hores": 1.0}, {"titol": "Seguiment convoc Nexus Social ", "hores": 1.0}]}, {"codi": "USIS-3ABOLA.MEMORIES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 1.83, "reg": 2, "pct": 2.0, "exemples": [{"titol": "Maquetació informe Nexus social", "hores": 1.0}, {"titol": "Convocatòria Nexus Social + Memòria", "hores": 0.83}]}, {"codi": "UM-CASOS", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UM", "hores": 1.5, "reg": 3, "pct": 1.6, "exemples": [{"titol": "Materiales mediación ", "hores": 0.5}, {"titol": "Mediación/merchandising +café ", "hores": 0.5}, {"titol": "Programa benestar /Mediació  ", "hores": 0.5}]}, {"codi": "GIC-PT.CONGRES-XICS", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 1.42, "reg": 2, "pct": 1.5, "exemples": [{"titol": "Silvia / Eva Presentació XICS", "hores": 1.0}, {"titol": "Presentació Xics", "hores": 0.42}]}, {"codi": "GIC-PT.CARELAB", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 1.0, "reg": 1, "pct": 1.1, "exemples": [{"titol": "Ofertes voluntariat", "hores": 1.0}]}, {"codi": "GIC-FORMACIO", "bloc": "Sindical i Formació", "unitat_desti": "Sindical i Formació", "hores": 1.0, "reg": 1, "pct": 1.1, "exemples": [{"titol": "Reunió formació genweb", "hores": 1.0}]}, {"codi": "USIS-NS.PARTICIP", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 1.0, "reg": 1, "pct": 1.1, "exemples": [{"titol": "Comms Nexus Social II", "hores": 1.0}]}, {"codi": "USIS-NS.REPTES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 1.0, "reg": 1, "pct": 1.1, "exemples": [{"titol": "Reptes fitxes i carpetes", "hores": 1.0}]}, {"codi": "GIC-PT.UNITE", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 1.0, "reg": 1, "pct": 1.1, "exemples": [{"titol": "Preparar presentació estudiants internacionals", "hores": 1.0}]}, {"codi": "GIC-PT.REUTILITZA", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 0.83, "reg": 1, "pct": 0.9, "exemples": [{"titol": "Web UPC Reutilitza", "hores": 0.83}]}, {"codi": "UID-BENESTAR", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 0.75, "reg": 2, "pct": 0.8, "exemples": [{"titol": "Publicació Tallers OASI", "hores": 0.5}, {"titol": "oasi", "hores": 0.25}]}, {"codi": "GIC-PT.25N", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 0.5, "reg": 1, "pct": 0.5, "exemples": [{"titol": "material 25N i webs", "hores": 0.5}]}, {"codi": "GIC-PT.COPES", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 0.5, "reg": 1, "pct": 0.5, "exemples": [{"titol": "Comunicació projecte Repte lavabos menstruació", "hores": 0.5}]}, {"codi": "GIC-PT.SINTROPIA", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 0.5, "reg": 1, "pct": 0.5, "exemples": [{"titol": "Imagen Cercle Sintropia ", "hores": 0.5}]}, {"codi": "PENDENT_CLASSIFICAR", "bloc": "Pendent de classificar", "unitat_desti": "Pendent de classificar", "hores": 0.5, "reg": 1, "pct": 0.5, "exemples": [{"titol": "Jan / Silvia", "hores": 0.5}]}], "mesos": {"2026-09": {"Pendent de classificar": 0.5, "Processos d'Unitat (PU)": 19.42, "Projectes Transversals (PT)": 1.0, "Sindical i Formació": 0.0}, "2026-10": {"Pendent de classificar": 0.0, "Processos d'Unitat (PU)": 23.07, "Projectes Transversals (PT)": 2.75, "Sindical i Formació": 0.0}, "2026-11": {"Pendent de classificar": 0.0, "Processos d'Unitat (PU)": 36.4, "Projectes Transversals (PT)": 2.0, "Sindical i Formació": 1.0}, "2026-12": {"Pendent de classificar": 0.0, "Processos d'Unitat (PU)": 6.5, "Projectes Transversals (PT)": 0.0, "Sindical i Formació": 0.0}}}, {"persona": "Esteban Piquer", "unitat_base": "GIC", "estat": "Integrat V2 (Calendar)", "total_brut": 108.06, "total_imputable": 56.56, "pct_classificat": 99.1, "exclos": false, "unitats": {"GIC (Transversal)": {"hores": 28.08, "reg": 34}, "Pendent de classificar": {"hores": 0.5, "reg": 1}, "Projectes Transversals (PT)": {"hores": 4.58, "reg": 4}, "Sindical i Formació": {"hores": 4.0, "reg": 1}, "UM": {"hores": 1.0, "reg": 1}, "USIS": {"hores": 18.4, "reg": 18}}, "blocs": {"Pendent de classificar": {"hores": 0.5, "reg": 1}, "Processos d'Unitat (PU)": {"hores": 47.48, "reg": 53}, "Projectes Transversals (PT)": {"hores": 4.58, "reg": 4}, "Sindical i Formació": {"hores": 4.0, "reg": 1}}, "subblocs": {"PU · Gestió": {"hores": 47.48, "reg": 53}, "Pendent de classificar": {"hores": 0.5, "reg": 1}, "Projectes Transversals (PT)": {"hores": 4.58, "reg": 4}, "Sindical i Formació": {"hores": 4.0, "reg": 1}}, "codis": [{"codi": "GIC-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 28.08, "reg": 34, "pct": 49.6, "exemples": [{"titol": "Equip Base", "hores": 9.68}, {"titol": "Reunió Equip Direcció", "hores": 4.0}, {"titol": "Reunió equip GIC (quinzenal)", "hores": 3.82}]}, {"codi": "USIS-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 18.4, "reg": 18, "pct": 32.5, "exemples": [{"titol": "Coord SIS", "hores": 9.07}, {"titol": "[USIS] Coord SIS", "hores": 1.58}, {"titol": "Esteban / Estefania", "hores": 1.5}]}, {"codi": "GIC-FORMACIO", "bloc": "Sindical i Formació", "unitat_desti": "Sindical i Formació", "hores": 4.0, "reg": 1, "pct": 7.1, "exemples": [{"titol": "Convocatòria PRESENCIAL: Formació Fiscal 2026 – Nivell 1 - ed 2", "hores": 4.0}]}, {"codi": "GIC-PT.USCAT", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 2.58, "reg": 3, "pct": 4.6, "exemples": [{"titol": "Gestió econòmica Xarxa us.cat", "hores": 1.33}, {"titol": "Premis promoció salut 2026", "hores": 0.83}, {"titol": "Premis promoció salut (excel i pagaments)", "hores": 0.42}]}, {"codi": "GIC-PT.CONGRES-XICS", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 2.0, "reg": 1, "pct": 3.5, "exemples": [{"titol": "Trobada mixta: Xarxa d'Interlocutors/es de Compromís social", "hores": 2.0}]}, {"codi": "UM-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UM", "hores": 1.0, "reg": 1, "pct": 1.8, "exemples": [{"titol": "Presu mediación", "hores": 1.0}]}, {"codi": "PENDENT_CLASSIFICAR", "bloc": "Pendent de classificar", "unitat_desti": "Pendent de classificar", "hores": 0.5, "reg": 1, "pct": 0.9, "exemples": [{"titol": "Reunió Toni", "hores": 0.5}]}], "mesos": {"2026-09": {"Pendent de classificar": 0.0, "Processos d'Unitat (PU)": 13.0, "Projectes Transversals (PT)": 0.83, "Sindical i Formació": 0.0}, "2026-10": {"Pendent de classificar": 0.5, "Processos d'Unitat (PU)": 16.99, "Projectes Transversals (PT)": 2.42, "Sindical i Formació": 4.0}, "2026-11": {"Pendent de classificar": 0.0, "Processos d'Unitat (PU)": 16.16, "Projectes Transversals (PT)": 1.33, "Sindical i Formació": 0.0}, "2026-12": {"Pendent de classificar": 0.0, "Processos d'Unitat (PU)": 1.33, "Projectes Transversals (PT)": 0.0, "Sindical i Formació": 0.0}}}, {"persona": "Anna Maria Carretero", "unitat_base": "UM", "estat": "Parcial (freeBusyReader - exclòs pilot)", "total_brut": 86.66, "total_imputable": 14.5, "pct_classificat": 100.0, "exclos": true, "unitats": {"Projectes Transversals (PT)": {"hores": 13.5, "reg": 9}, "UM": {"hores": 1.0, "reg": 1}}, "blocs": {"Processos d'Unitat (PU)": {"hores": 1.0, "reg": 1}, "Projectes Transversals (PT)": {"hores": 13.5, "reg": 9}}, "subblocs": {"PU · Gestió": {"hores": 1.0, "reg": 1}, "Projectes Transversals (PT)": {"hores": 13.5, "reg": 9}}, "codis": [{"codi": "GIC-PT.SINTROPIA", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 13.5, "reg": 9, "pct": 93.1, "exemples": [{"titol": "Ensayo podcast ", "hores": 2.5}, {"titol": "Podcast Cercle de Sintropia", "hores": 2.0}, {"titol": "Acabar de tancar Programa Cercles", "hores": 1.5}]}, {"codi": "UM-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UM", "hores": 1.0, "reg": 1, "pct": 6.9, "exemples": [{"titol": "Reunió presencial Albert", "hores": 1.0}]}], "mesos": {"2026-09": {"Processos d'Unitat (PU)": 0.0, "Projectes Transversals (PT)": 4.5}, "2026-10": {"Processos d'Unitat (PU)": 1.0, "Projectes Transversals (PT)": 5.0}, "2026-11": {"Processos d'Unitat (PU)": 0.0, "Projectes Transversals (PT)": 4.0}}}, {"persona": "Aina Troncoso", "unitat_base": "UID", "estat": "Sense accés (freeBusyReader - exclòs pilot)", "total_brut": 88.49, "total_imputable": 0.0, "pct_classificat": 0.0, "exclos": true, "unitats": {}, "blocs": {}, "subblocs": {}, "codis": [], "mesos": {}}], "projects": [{"codi": "GIC-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 525.65, "reg": 630, "persones": 14, "pct_global": 18.17, "contributors": [{"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 116.65, "pct": 22.2}, {"persona": "Mireia Romero", "unitat": "GIC", "hores": 59.51, "pct": 11.3}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 48.07, "pct": 9.1}, {"persona": "Pol Sabaté", "unitat": "GIC", "hores": 45.3, "pct": 8.6}, {"persona": "Estefania Pérez Rueda", "unitat": "GIC", "hores": 44.61, "pct": 8.5}, {"persona": "Mireia de Mingo", "unitat": "GIC", "hores": 40.44, "pct": 7.7}, {"persona": "Eva Vendrell", "unitat": "GIC", "hores": 32.3, "pct": 6.1}, {"persona": "Esteban Piquer", "unitat": "GIC", "hores": 28.08, "pct": 5.3}, {"persona": "Anna Tor", "unitat": "CCD", "hores": 23.9, "pct": 4.5}, {"persona": "Xavi Ortega", "unitat": "CCD", "hores": 21.74, "pct": 4.1}, {"persona": "silvia Ecua", "unitat": "GIC", "hores": 18.0, "pct": 3.4}, {"persona": "Anna Martínez Prats", "unitat": "GIC", "hores": 17.25, "pct": 3.3}, {"persona": "Júlia Flores", "unitat": "UID", "hores": 16.4, "pct": 3.1}, {"persona": "Anna Bernat", "unitat": "UID", "hores": 13.4, "pct": 2.5}], "exemples": [{"titol": "Equip Base", "hores": 72.04}, {"titol": "Reunió Equip Direcció", "hores": 55.0}, {"titol": "Reunió equip GIC (quinzenal)", "hores": 53.48}, {"titol": "Coordinació Nexus Social", "hores": 33.0}]}, {"codi": "UM-CASOS", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UM", "hores": 204.35, "reg": 168, "persones": 7, "pct_global": 7.06, "contributors": [{"persona": "Jèssica Ahaik", "unitat": "UM", "hores": 196.6, "pct": 96.2}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 2.0, "pct": 1.0}, {"persona": "Mireia Romero", "unitat": "GIC", "hores": 1.75, "pct": 0.9}, {"persona": "silvia Ecua", "unitat": "GIC", "hores": 1.5, "pct": 0.7}, {"persona": "Mireia de Mingo", "unitat": "GIC", "hores": 1.0, "pct": 0.5}, {"persona": "Júlia Flores", "unitat": "UID", "hores": 0.75, "pct": 0.4}, {"persona": "Xavi Ortega", "unitat": "CCD", "hores": 0.75, "pct": 0.4}], "exemples": [{"titol": "(Esdeveniment privat)", "hores": 184.6}, {"titol": "Casos d'ús got - Vx", "hores": 2.0}, {"titol": "Gestió casos ", "hores": 1.5}, {"titol": "Acompanyament UPC-Cu.Re 1/10", "hores": 1.0}]}, {"codi": "CCD-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "CCD", "hores": 176.66, "reg": 167, "persones": 6, "pct_global": 6.11, "contributors": [{"persona": "Xavi Ortega", "unitat": "CCD", "hores": 61.58, "pct": 34.9}, {"persona": "Anna Tor", "unitat": "CCD", "hores": 37.5, "pct": 21.2}, {"persona": "Eva Vendrell", "unitat": "GIC", "hores": 36.0, "pct": 20.4}, {"persona": "Estefania Pérez Rueda", "unitat": "GIC", "hores": 35.0, "pct": 19.8}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 6.08, "pct": 3.4}, {"persona": "Pol Sabaté", "unitat": "GIC", "hores": 0.5, "pct": 0.3}], "exemples": [{"titol": "Equip CCD+direcció", "hores": 55.0}, {"titol": "Equip petit CCD", "hores": 48.0}, {"titol": "Estratègia Cooperació ", "hores": 16.0}, {"titol": "Preparar reunions", "hores": 9.75}]}, {"codi": "GIC-PT.UNITE", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 163.05, "reg": 101, "persones": 7, "pct_global": 5.64, "contributors": [{"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 80.88, "pct": 49.6}, {"persona": "Pol Sabaté", "unitat": "GIC", "hores": 56.67, "pct": 34.8}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 10.25, "pct": 6.3}, {"persona": "Eva Vendrell", "unitat": "GIC", "hores": 8.5, "pct": 5.2}, {"persona": "Júlia Flores", "unitat": "UID", "hores": 3.25, "pct": 2.0}, {"persona": "Mireia de Mingo", "unitat": "GIC", "hores": 2.5, "pct": 1.5}, {"persona": "silvia Ecua", "unitat": "GIC", "hores": 1.0, "pct": 0.6}], "exemples": [{"titol": "Dialogue Unite! Stockholm", "hores": 36.99}, {"titol": "Dia de treball projecte Rehealms", "hores": 9.0}, {"titol": "Unite! Seguiment econòmic ", "hores": 7.0}, {"titol": "SLO meeting", "hores": 6.0}]}, {"codi": "USIS-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 158.65, "reg": 147, "persones": 11, "pct_global": 5.48, "contributors": [{"persona": "Mireia de Mingo", "unitat": "GIC", "hores": 37.3, "pct": 23.5}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 35.56, "pct": 22.4}, {"persona": "Esteban Piquer", "unitat": "GIC", "hores": 18.4, "pct": 11.6}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 17.84, "pct": 11.2}, {"persona": "Pol Sabaté", "unitat": "GIC", "hores": 14.74, "pct": 9.3}, {"persona": "Eva Vendrell", "unitat": "GIC", "hores": 14.24, "pct": 9.0}, {"persona": "Anna Martínez Prats", "unitat": "GIC", "hores": 10.65, "pct": 6.7}, {"persona": "Estefania Pérez Rueda", "unitat": "GIC", "hores": 4.75, "pct": 3.0}, {"persona": "Mireia Romero", "unitat": "GIC", "hores": 3.25, "pct": 2.0}, {"persona": "Xavi Ortega", "unitat": "CCD", "hores": 1.17, "pct": 0.7}, {"persona": "Anna Bernat", "unitat": "UID", "hores": 0.75, "pct": 0.5}], "exemples": [{"titol": "Coord SIS", "hores": 63.49}, {"titol": "Reunió coord. UPC Sostenible", "hores": 17.29}, {"titol": "[USIS] Coord SIS", "hores": 11.06}, {"titol": "tancar Cap 2 USIS", "hores": 4.0}]}, {"codi": "UID-IGUALTAT", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 142.19, "reg": 81, "persones": 8, "pct_global": 4.92, "contributors": [{"persona": "Anna Bernat", "unitat": "UID", "hores": 105.51, "pct": 74.2}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 17.18, "pct": 12.1}, {"persona": "Júlia Flores", "unitat": "UID", "hores": 10.25, "pct": 7.2}, {"persona": "Mireia Romero", "unitat": "GIC", "hores": 3.5, "pct": 2.5}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 2.0, "pct": 1.4}, {"persona": "Xavi Ortega", "unitat": "CCD", "hores": 1.5, "pct": 1.1}, {"persona": "Estefania Pérez Rueda", "unitat": "GIC", "hores": 1.25, "pct": 0.9}, {"persona": "Eva Vendrell", "unitat": "GIC", "hores": 1.0, "pct": 0.7}], "exemples": [{"titol": "Formació Protocol Marc CIC", "hores": 28.0}, {"titol": "RUIGEU Màlaga", "hores": 18.5}, {"titol": "III Congrés Internacional Erradicació Violències Masclistes", "hores": 14.0}, {"titol": "Despatx Igualtat/Diversitat", "hores": 6.03}]}, {"codi": "UID-INCLUSIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 121.25, "reg": 98, "persones": 8, "pct_global": 4.19, "contributors": [{"persona": "Anna Bernat", "unitat": "UID", "hores": 45.91, "pct": 37.9}, {"persona": "Mireia Romero", "unitat": "GIC", "hores": 37.74, "pct": 31.1}, {"persona": "Júlia Flores", "unitat": "UID", "hores": 21.09, "pct": 17.4}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 5.59, "pct": 4.6}, {"persona": "Eva Vendrell", "unitat": "GIC", "hores": 3.5, "pct": 2.9}, {"persona": "Pol Sabaté", "unitat": "GIC", "hores": 3.5, "pct": 2.9}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 2.42, "pct": 2.0}, {"persona": "Estefania Pérez Rueda", "unitat": "GIC", "hores": 1.5, "pct": 1.2}], "exemples": [{"titol": "I Jornada d’Inclusió de l’ETSEIB", "hores": 17.5}, {"titol": "(Cancel·lada)Trobada presencial: PROMETEUS - UPC", "hores": 6.0}, {"titol": "Ajuts residència", "hores": 5.0}, {"titol": "Meetup Inclusió 2026-27 - Sessió 4 Habilitats Socials i Treballs en Grup", "hores": 4.5}]}, {"codi": "UID-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 109.26, "reg": 120, "persones": 3, "pct_global": 3.78, "contributors": [{"persona": "Anna Bernat", "unitat": "UID", "hores": 69.51, "pct": 63.6}, {"persona": "Júlia Flores", "unitat": "UID", "hores": 27.25, "pct": 24.9}, {"persona": "Mireia Romero", "unitat": "GIC", "hores": 12.5, "pct": 11.4}], "exemples": [{"titol": "Reunió UID", "hores": 31.5}, {"titol": "Reunió Benes", "hores": 21.0}, {"titol": "Coordinació UID (Anna-Mireia)", "hores": 12.5}, {"titol": "Treball intern", "hores": 11.0}]}, {"codi": "USIS-SOST.CL", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 96.38, "reg": 51, "persones": 4, "pct_global": 3.33, "contributors": [{"persona": "Pere Losantos", "unitat": "GIC", "hores": 62.99, "pct": 65.4}, {"persona": "Mireia de Mingo", "unitat": "GIC", "hores": 23.98, "pct": 24.9}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 5.41, "pct": 5.6}, {"persona": "Anna Martínez Prats", "unitat": "GIC", "hores": 4.0, "pct": 4.2}], "exemples": [{"titol": "CIC actuacions CS", "hores": 9.0}, {"titol": "Pressupost ambiental", "hores": 7.75}, {"titol": "Guia pressupost crue", "hores": 7.0}, {"titol": "Reunión virtual del GT de Movilidad de CRUE-Sostenibilidad", "hores": 6.0}]}, {"codi": "USIS-SOST.CS", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 95.08, "reg": 124, "persones": 8, "pct_global": 3.29, "contributors": [{"persona": "Anna Martínez Prats", "unitat": "GIC", "hores": 37.08, "pct": 39.0}, {"persona": "Mireia de Mingo", "unitat": "GIC", "hores": 24.5, "pct": 25.8}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 19.09, "pct": 20.1}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 5.75, "pct": 6.0}, {"persona": "silvia Ecua", "unitat": "GIC", "hores": 2.91, "pct": 3.1}, {"persona": "Anna Bernat", "unitat": "UID", "hores": 2.5, "pct": 2.6}, {"persona": "Mireia Romero", "unitat": "GIC", "hores": 1.75, "pct": 1.8}, {"persona": "Xavi Ortega", "unitat": "CCD", "hores": 1.5, "pct": 1.6}], "exemples": [{"titol": "REC TARDOR 2026", "hores": 5.0}, {"titol": "Actualització: Pla de Mobilitat UPC", "hores": 3.32}, {"titol": "Som Mobilitat - UPC", "hores": 3.16}, {"titol": "Subvenció mobilitat IDAE", "hores": 2.49}]}, {"codi": "GIC-COMUNICACIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 88.07, "reg": 96, "persones": 10, "pct_global": 3.04, "contributors": [{"persona": "silvia Ecua", "unitat": "GIC", "hores": 45.32, "pct": 51.5}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 11.16, "pct": 12.7}, {"persona": "Pol Sabaté", "unitat": "GIC", "hores": 10.67, "pct": 12.1}, {"persona": "Anna Tor", "unitat": "CCD", "hores": 9.5, "pct": 10.8}, {"persona": "Mireia de Mingo", "unitat": "GIC", "hores": 3.41, "pct": 3.9}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 3.01, "pct": 3.4}, {"persona": "Xavi Ortega", "unitat": "CCD", "hores": 2.0, "pct": 2.3}, {"persona": "Estefania Pérez Rueda", "unitat": "GIC", "hores": 1.5, "pct": 1.7}, {"persona": "Anna Bernat", "unitat": "UID", "hores": 0.75, "pct": 0.9}, {"persona": "Eva Vendrell", "unitat": "GIC", "hores": 0.75, "pct": 0.9}], "exemples": [{"titol": "RS* WEB EEBE", "hores": 10.75}, {"titol": "Web gri", "hores": 7.0}, {"titol": "Repàs butlletí", "hores": 5.5}, {"titol": "Web CCD", "hores": 4.0}]}, {"codi": "GIC-FORMACIO", "bloc": "Sindical i Formació", "unitat_desti": "Sindical i Formació", "hores": 84.08, "reg": 43, "persones": 11, "pct_global": 2.91, "contributors": [{"persona": "Anna Tor", "unitat": "CCD", "hores": 30.5, "pct": 36.3}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 16.0, "pct": 19.0}, {"persona": "Xavi Ortega", "unitat": "CCD", "hores": 14.25, "pct": 16.9}, {"persona": "Estefania Pérez Rueda", "unitat": "GIC", "hores": 5.0, "pct": 5.9}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 4.33, "pct": 5.1}, {"persona": "Esteban Piquer", "unitat": "GIC", "hores": 4.0, "pct": 4.8}, {"persona": "Pol Sabaté", "unitat": "GIC", "hores": 3.0, "pct": 3.6}, {"persona": "Eva Vendrell", "unitat": "GIC", "hores": 2.0, "pct": 2.4}, {"persona": "Júlia Flores", "unitat": "UID", "hores": 2.0, "pct": 2.4}, {"persona": "Mireia Romero", "unitat": "GIC", "hores": 2.0, "pct": 2.4}, {"persona": "silvia Ecua", "unitat": "GIC", "hores": 1.0, "pct": 1.2}], "exemples": [{"titol": "Curs d'Optimització i Gestió Eficient de Gmail", "hores": 8.5}, {"titol": "Nexus Social - programació del curs (presencial, si podem...)", "hores": 8.0}, {"titol": "Convocatòria PRESENCIAL: Formació Fiscal 2026 – Nivell 1 - ed 2", "hores": 8.0}, {"titol": "Formació Presencial: Sessió2_Formació per desenvolupar formacions_Ed3", "hores": 8.0}]}, {"codi": "CCD-PROJECTES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "CCD", "hores": 77.41, "reg": 74, "persones": 7, "pct_global": 2.68, "contributors": [{"persona": "Xavi Ortega", "unitat": "CCD", "hores": 43.25, "pct": 55.9}, {"persona": "Anna Tor", "unitat": "CCD", "hores": 13.83, "pct": 17.9}, {"persona": "Eva Vendrell", "unitat": "GIC", "hores": 13.83, "pct": 17.9}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 3.5, "pct": 4.5}, {"persona": "Estefania Pérez Rueda", "unitat": "GIC", "hores": 1.5, "pct": 1.9}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 1.0, "pct": 1.3}, {"persona": "Pol Sabaté", "unitat": "GIC", "hores": 0.5, "pct": 0.6}], "exemples": [{"titol": "Jornada Laboratori Narratives Transformadores (UOC)", "hores": 3.5}, {"titol": "Innova Global", "hores": 3.0}, {"titol": "Taula rodona Dret Ciutat (ETSAB-ASFE)-Sala de Graus", "hores": 3.0}, {"titol": "2 sessió de treball Pol Humanitari - Universitats", "hores": 2.0}]}, {"codi": "GIC-PT.SINTROPIA", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 74.83, "reg": 47, "persones": 7, "pct_global": 2.59, "contributors": [{"persona": "Jèssica Ahaik", "unitat": "UM", "hores": 27.0, "pct": 36.1}, {"persona": "Júlia Flores", "unitat": "UID", "hores": 25.25, "pct": 33.7}, {"persona": "Anna Maria Carretero", "unitat": "UM", "hores": 13.5, "pct": 18.0}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 4.58, "pct": 6.1}, {"persona": "Eva Vendrell", "unitat": "GIC", "hores": 2.5, "pct": 3.3}, {"persona": "Anna Bernat", "unitat": "UID", "hores": 1.5, "pct": 2.0}, {"persona": "silvia Ecua", "unitat": "GIC", "hores": 0.5, "pct": 0.7}], "exemples": [{"titol": "Posdcast cercle de sintropia", "hores": 8.0}, {"titol": "Ensayo podcast ", "hores": 7.5}, {"titol": "Programa cercles de benestar pilot", "hores": 7.5}, {"titol": "Podcast Cercle de Sintropia", "hores": 6.0}]}, {"codi": "GIC-PT.USCAT", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 69.04, "reg": 64, "persones": 6, "pct_global": 2.39, "contributors": [{"persona": "Mireia de Mingo", "unitat": "GIC", "hores": 32.56, "pct": 47.2}, {"persona": "Júlia Flores", "unitat": "UID", "hores": 13.5, "pct": 19.6}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 11.83, "pct": 17.1}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 6.24, "pct": 9.0}, {"persona": "Esteban Piquer", "unitat": "GIC", "hores": 2.58, "pct": 3.7}, {"persona": "Anna Bernat", "unitat": "UID", "hores": 2.33, "pct": 3.4}], "exemples": [{"titol": "Lliurament Premis promoció de la salut Xarxa Us.cat", "hores": 6.0}, {"titol": "Reunió Xarxa catalana d'universitats saludables (Xarxa Us.cat)", "hores": 5.49}, {"titol": "[SOST] Reunió traspàs Xarxa us.cat", "hores": 5.0}, {"titol": "Declaració de Luxemburg", "hores": 4.66}]}, {"codi": "USIS-SOST.CR", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 66.52, "reg": 66, "persones": 6, "pct_global": 2.3, "contributors": [{"persona": "Mireia de Mingo", "unitat": "GIC", "hores": 41.96, "pct": 63.1}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 10.31, "pct": 15.5}, {"persona": "silvia Ecua", "unitat": "GIC", "hores": 8.83, "pct": 13.3}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 3.59, "pct": 5.4}, {"persona": "Anna Martínez Prats", "unitat": "GIC", "hores": 1.0, "pct": 1.5}, {"persona": "Pol Sabaté", "unitat": "GIC", "hores": 0.83, "pct": 1.2}], "exemples": [{"titol": "REC", "hores": 8.83}, {"titol": "UdG Jornada comerç just", "hores": 7.33}, {"titol": "Digitalització Got UPC Sostenible - primer sprint", "hores": 6.64}, {"titol": "Prioritats compromís social sostenibilitat 26-27", "hores": 2.16}]}, {"codi": "USIS-NS.PARTICIP", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 53.08, "reg": 43, "persones": 8, "pct_global": 1.83, "contributors": [{"persona": "Pol Sabaté", "unitat": "GIC", "hores": 22.49, "pct": 42.4}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 9.92, "pct": 18.7}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 6.92, "pct": 13.0}, {"persona": "Eva Vendrell", "unitat": "GIC", "hores": 5.17, "pct": 9.7}, {"persona": "Estefania Pérez Rueda", "unitat": "GIC", "hores": 3.0, "pct": 5.7}, {"persona": "Mireia de Mingo", "unitat": "GIC", "hores": 2.83, "pct": 5.3}, {"persona": "Anna Martínez Prats", "unitat": "GIC", "hores": 1.75, "pct": 3.3}, {"persona": "silvia Ecua", "unitat": "GIC", "hores": 1.0, "pct": 1.9}], "exemples": [{"titol": "Fira d'entitats EEBE", "hores": 6.0}, {"titol": "DNIAMNITZACIO ALUMNI CIEEA Donosti", "hores": 4.83}, {"titol": "Testeig mapathon", "hores": 4.0}, {"titol": "Formació Mapathon", "hores": 3.0}]}, {"codi": "PENDENT_CLASSIFICAR", "bloc": "Pendent de classificar", "unitat_desti": "Pendent de classificar", "hores": 52.84, "reg": 69, "persones": 11, "pct_global": 1.83, "contributors": [{"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 14.17, "pct": 26.8}, {"persona": "Anna Bernat", "unitat": "UID", "hores": 11.34, "pct": 21.5}, {"persona": "Júlia Flores", "unitat": "UID", "hores": 7.25, "pct": 13.7}, {"persona": "Xavi Ortega", "unitat": "CCD", "hores": 6.75, "pct": 12.8}, {"persona": "Mireia Romero", "unitat": "GIC", "hores": 5.5, "pct": 10.4}, {"persona": "Anna Tor", "unitat": "CCD", "hores": 4.0, "pct": 7.6}, {"persona": "Mireia de Mingo", "unitat": "GIC", "hores": 2.08, "pct": 3.9}, {"persona": "Esteban Piquer", "unitat": "GIC", "hores": 0.5, "pct": 0.9}, {"persona": "Estefania Pérez Rueda", "unitat": "GIC", "hores": 0.5, "pct": 0.9}, {"persona": "silvia Ecua", "unitat": "GIC", "hores": 0.5, "pct": 0.9}, {"persona": "Eva Vendrell", "unitat": "GIC", "hores": 0.25, "pct": 0.5}], "exemples": [{"titol": "Entre aigües i arrels, un passeig conscient als aiguamolls", "hores": 3.0}, {"titol": "Treball previ individual + 9.30 trobada nostra", "hores": 2.08}, {"titol": "Meet", "hores": 2.0}, {"titol": "Reunió presencial Anna Bernat-Carme ", "hores": 2.0}]}, {"codi": "USIS-NS.REPTES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 52.84, "reg": 48, "persones": 10, "pct_global": 1.83, "contributors": [{"persona": "Pere Losantos", "unitat": "GIC", "hores": 15.5, "pct": 29.3}, {"persona": "Anna Martínez Prats", "unitat": "GIC", "hores": 11.0, "pct": 20.8}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 6.92, "pct": 13.1}, {"persona": "Eva Vendrell", "unitat": "GIC", "hores": 6.5, "pct": 12.3}, {"persona": "Pol Sabaté", "unitat": "GIC", "hores": 4.42, "pct": 8.4}, {"persona": "Mireia de Mingo", "unitat": "GIC", "hores": 3.5, "pct": 6.6}, {"persona": "Anna Bernat", "unitat": "UID", "hores": 2.75, "pct": 5.2}, {"persona": "silvia Ecua", "unitat": "GIC", "hores": 1.0, "pct": 1.9}, {"persona": "Xavi Ortega", "unitat": "CCD", "hores": 0.75, "pct": 1.4}, {"persona": "Júlia Flores", "unitat": "UID", "hores": 0.5, "pct": 0.9}], "exemples": [{"titol": "Return - sessió de treball i altres", "hores": 14.5}, {"titol": "Sessió reptes", "hores": 10.0}, {"titol": "Projecte Sensellarisme UPC - Reunions setmanals", "hores": 9.0}, {"titol": "[NEXUS] Forms reptes i web", "hores": 3.5}]}, {"codi": "GIC-SINDICAL", "bloc": "Sindical i Formació", "unitat_desti": "Sindical i Formació", "hores": 51.75, "reg": 30, "persones": 4, "pct_global": 1.79, "contributors": [{"persona": "Mireia Romero", "unitat": "GIC", "hores": 19.5, "pct": 37.7}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 15.0, "pct": 29.0}, {"persona": "Xavi Ortega", "unitat": "CCD", "hores": 13.25, "pct": 25.6}, {"persona": "Anna Bernat", "unitat": "UID", "hores": 4.0, "pct": 7.7}], "exemples": [{"titol": "Junta i CE PDI", "hores": 4.0}, {"titol": "Plenari ordinari CE PTGAS-L 18/11/26", "hores": 3.0}, {"titol": "Plenari ordinari CE PTGAS-L 29/9/26", "hores": 3.0}, {"titol": "Entrevistes concurs funcionari PH 9 llocs TGN3", "hores": 2.67}]}, {"codi": "USIS-NS.CONVO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 44.75, "reg": 39, "persones": 5, "pct_global": 1.55, "contributors": [{"persona": "Pere Losantos", "unitat": "GIC", "hores": 14.0, "pct": 31.3}, {"persona": "Eva Vendrell", "unitat": "GIC", "hores": 13.0, "pct": 29.1}, {"persona": "Pol Sabaté", "unitat": "GIC", "hores": 11.25, "pct": 25.1}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 4.5, "pct": 10.1}, {"persona": "silvia Ecua", "unitat": "GIC", "hores": 2.0, "pct": 4.5}], "exemples": [{"titol": "Seguiment convoc Nexus Social ", "hores": 13.0}, {"titol": "Trobada projectes 1a convo NS", "hores": 8.0}, {"titol": "Presencial - Seguiment convoc Nexus Social ", "hores": 4.5}, {"titol": "Upc-caixa enginyers", "hores": 4.5}]}, {"codi": "GIC-INNOVACIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 43.25, "reg": 37, "persones": 7, "pct_global": 1.5, "contributors": [{"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 17.99, "pct": 41.6}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 15.09, "pct": 34.9}, {"persona": "Eva Vendrell", "unitat": "GIC", "hores": 3.5, "pct": 8.1}, {"persona": "silvia Ecua", "unitat": "GIC", "hores": 2.25, "pct": 5.2}, {"persona": "Estefania Pérez Rueda", "unitat": "GIC", "hores": 2.0, "pct": 4.6}, {"persona": "Pol Sabaté", "unitat": "GIC", "hores": 1.92, "pct": 4.4}, {"persona": "Anna Martínez Prats", "unitat": "GIC", "hores": 0.5, "pct": 1.2}], "exemples": [{"titol": "Guia impacte ambiental crue", "hores": 6.5}, {"titol": "Inciatives CCSC CIC", "hores": 5.0}, {"titol": "GTImpacte_CCD", "hores": 3.0}, {"titol": "[GIC] [online] Futures workshop (Lola) - Data explration & Wrap-up", "hores": 2.68}]}, {"codi": "CCD-ALIANCES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "CCD", "hores": 41.75, "reg": 26, "persones": 3, "pct_global": 1.44, "contributors": [{"persona": "Xavi Ortega", "unitat": "CCD", "hores": 26.25, "pct": 62.9}, {"persona": "Eva Vendrell", "unitat": "GIC", "hores": 10.5, "pct": 25.1}, {"persona": "Anna Tor", "unitat": "CCD", "hores": 5.0, "pct": 12.0}], "exemples": [{"titol": "Taller d’intercanvi de coneixement Reformulant la cooperació descentralitzada al desenvolupament (CDD) a Catalunya, impulsat per l’OCDE i el Departament d'Unió Europea i Acció Exterior.", "hores": 5.0}, {"titol": "Reunió ACCD - UPC Moçambic", "hores": 4.0}, {"titol": "XT de Cooperació - proposta Uniact! - PRESENCIAL", "hores": 3.5}, {"titol": "XTC (convoca CIC)", "hores": 3.0}]}, {"codi": "GIC-PT.CONGRES-XICS", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 31.43, "reg": 21, "persones": 14, "pct_global": 1.09, "contributors": [{"persona": "Eva Vendrell", "unitat": "GIC", "hores": 4.17, "pct": 13.3}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 3.17, "pct": 10.1}, {"persona": "Júlia Flores", "unitat": "UID", "hores": 2.67, "pct": 8.5}, {"persona": "Anna Bernat", "unitat": "UID", "hores": 2.0, "pct": 6.4}, {"persona": "Anna Martínez Prats", "unitat": "GIC", "hores": 2.0, "pct": 6.4}, {"persona": "Anna Tor", "unitat": "CCD", "hores": 2.0, "pct": 6.4}, {"persona": "Esteban Piquer", "unitat": "GIC", "hores": 2.0, "pct": 6.4}, {"persona": "Estefania Pérez Rueda", "unitat": "GIC", "hores": 2.0, "pct": 6.4}, {"persona": "Mireia Romero", "unitat": "GIC", "hores": 2.0, "pct": 6.4}, {"persona": "Mireia de Mingo", "unitat": "GIC", "hores": 2.0, "pct": 6.4}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 2.0, "pct": 6.4}, {"persona": "Pol Sabaté", "unitat": "GIC", "hores": 2.0, "pct": 6.4}, {"persona": "Xavi Ortega", "unitat": "CCD", "hores": 2.0, "pct": 6.4}, {"persona": "silvia Ecua", "unitat": "GIC", "hores": 1.42, "pct": 4.5}], "exemples": [{"titol": "Trobada mixta: Xarxa d'Interlocutors/es de Compromís social", "hores": 26.0}, {"titol": "Preparació congrés de compromís social i cultura 2027 UPC", "hores": 2.01}, {"titol": "Silvia / Eva Presentació XICS", "hores": 2.0}, {"titol": "Didac / Eva Reunió XICS", "hores": 1.0}]}, {"codi": "GIC-COORDINACIO-UPC", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 29.57, "reg": 24, "persones": 8, "pct_global": 1.02, "contributors": [{"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 11.16, "pct": 37.7}, {"persona": "Mireia Romero", "unitat": "GIC", "hores": 10.0, "pct": 33.8}, {"persona": "Anna Martínez Prats", "unitat": "GIC", "hores": 2.66, "pct": 9.0}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 1.75, "pct": 5.9}, {"persona": "Xavi Ortega", "unitat": "CCD", "hores": 1.75, "pct": 5.9}, {"persona": "Anna Bernat", "unitat": "UID", "hores": 1.0, "pct": 3.4}, {"persona": "Anna Tor", "unitat": "CCD", "hores": 0.75, "pct": 2.5}, {"persona": "Estefania Pérez Rueda", "unitat": "GIC", "hores": 0.5, "pct": 1.7}], "exemples": [{"titol": "Tribunal 184-65 (reunió telemàtica) Cap Unitat Suport a la Recerca i TRR UTGCM", "hores": 4.5}, {"titol": "Tribunal 184-65 (reunió presencial) Cap Unitat Suport a la Recerca i TRR UTGCM", "hores": 4.0}, {"titol": "Revisió dels processos transversals de l’SGIQ marc de la UPC - 2026", "hores": 3.75}, {"titol": "Proposta Gestió GIC 2027", "hores": 3.0}]}, {"codi": "GIC-PT.REUTILITZA", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 29.54, "reg": 42, "persones": 8, "pct_global": 1.02, "contributors": [{"persona": "Xavi Ortega", "unitat": "CCD", "hores": 17.67, "pct": 59.8}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 2.26, "pct": 7.7}, {"persona": "Eva Vendrell", "unitat": "GIC", "hores": 1.84, "pct": 6.2}, {"persona": "Mireia Romero", "unitat": "GIC", "hores": 1.84, "pct": 6.2}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 1.84, "pct": 6.2}, {"persona": "Pol Sabaté", "unitat": "GIC", "hores": 1.84, "pct": 6.2}, {"persona": "Mireia de Mingo", "unitat": "GIC", "hores": 1.42, "pct": 4.8}, {"persona": "silvia Ecua", "unitat": "GIC", "hores": 0.83, "pct": 2.8}], "exemples": [{"titol": "reunions reutilitza", "hores": 11.25}, {"titol": "Seguiment Comissió funcional de Suport TIC a la Comunitat", "hores": 9.2}, {"titol": "Respostes Reuti", "hores": 1.75}, {"titol": "Temes TIC-Reutilitza-Sost", "hores": 1.26}]}, {"codi": "USIS-3ABOLA.MEMORIES", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 29.08, "reg": 25, "persones": 6, "pct_global": 1.01, "contributors": [{"persona": "Pere Losantos", "unitat": "GIC", "hores": 16.42, "pct": 56.5}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 6.5, "pct": 22.4}, {"persona": "Eva Vendrell", "unitat": "GIC", "hores": 1.83, "pct": 6.3}, {"persona": "silvia Ecua", "unitat": "GIC", "hores": 1.83, "pct": 6.3}, {"persona": "Mireia de Mingo", "unitat": "GIC", "hores": 1.5, "pct": 5.2}, {"persona": "Anna Martínez Prats", "unitat": "GIC", "hores": 1.0, "pct": 3.4}], "exemples": [{"titol": "[SOST] Pressupost informe ambiental", "hores": 6.25}, {"titol": "Trobada presencial: Informe sostenibilitat (propostes Elena i Ariadna)", "hores": 3.0}, {"titol": "Presentació informe sostenibilitat", "hores": 2.08}, {"titol": "Maquetació informe Nexus social", "hores": 2.0}]}, {"codi": "UM-GESTIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UM", "hores": 28.25, "reg": 22, "persones": 3, "pct_global": 0.98, "contributors": [{"persona": "Jèssica Ahaik", "unitat": "UM", "hores": 26.25, "pct": 92.9}, {"persona": "Anna Maria Carretero", "unitat": "UM", "hores": 1.0, "pct": 3.5}, {"persona": "Esteban Piquer", "unitat": "GIC", "hores": 1.0, "pct": 3.5}], "exemples": [{"titol": "Preparar setmana ", "hores": 19.5}, {"titol": "Tasques internes ", "hores": 4.5}, {"titol": "Reunió presencial Albert", "hores": 2.0}, {"titol": "Presu mediación", "hores": 1.0}]}, {"codi": "GIC-PT.25N", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 23.5, "reg": 18, "persones": 5, "pct_global": 0.81, "contributors": [{"persona": "Júlia Flores", "unitat": "UID", "hores": 9.5, "pct": 40.4}, {"persona": "Anna Bernat", "unitat": "UID", "hores": 8.0, "pct": 34.0}, {"persona": "Estefania Pérez Rueda", "unitat": "GIC", "hores": 5.0, "pct": 21.3}, {"persona": "Mireia Romero", "unitat": "GIC", "hores": 0.5, "pct": 2.1}, {"persona": "silvia Ecua", "unitat": "GIC", "hores": 0.5, "pct": 2.1}], "exemples": [{"titol": "25N ETSAV", "hores": 9.5}, {"titol": "Acte 25N (ETSAV) - UPC", "hores": 2.0}, {"titol": "Obertura urna 25N", "hores": 2.0}, {"titol": "Reunió organització 25N", "hores": 2.0}]}, {"codi": "GIC-PT.COPES", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 19.43, "reg": 27, "persones": 6, "pct_global": 0.67, "contributors": [{"persona": "Mireia de Mingo", "unitat": "GIC", "hores": 8.42, "pct": 43.3}, {"persona": "Júlia Flores", "unitat": "UID", "hores": 5.01, "pct": 25.8}, {"persona": "Anna Bernat", "unitat": "UID", "hores": 3.0, "pct": 15.4}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 2.08, "pct": 10.7}, {"persona": "silvia Ecua", "unitat": "GIC", "hores": 0.5, "pct": 2.6}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 0.42, "pct": 2.2}], "exemples": [{"titol": "Presentació projecte copes menstruals (assignatura recerca acció)", "hores": 3.16}, {"titol": "Mapathon FME - Lavabos incluius", "hores": 2.08}, {"titol": "[SOST] Mapathon FME - Lavabos incluius", "hores": 2.08}, {"titol": "Reunió projecte lavabos UPC - Salut menstrual (amb escoles)", "hores": 2.0}]}, {"codi": "USIS-3ABOLA.KPI", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 16.68, "reg": 16, "persones": 5, "pct_global": 0.58, "contributors": [{"persona": "Pere Losantos", "unitat": "GIC", "hores": 11.34, "pct": 68.0}, {"persona": "Mireia de Mingo", "unitat": "GIC", "hores": 3.67, "pct": 22.0}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 0.67, "pct": 4.0}, {"persona": "Eva Vendrell", "unitat": "GIC", "hores": 0.5, "pct": 3.0}, {"persona": "Pol Sabaté", "unitat": "GIC", "hores": 0.5, "pct": 3.0}], "exemples": [{"titol": "DTER + Pla Mob + arreglar PowerBI GIC indicadors", "hores": 2.75}, {"titol": "Fer qüestionari anna b", "hores": 2.25}, {"titol": "Validació acreditada compliment DNSH - Convocatòria EDs", "hores": 2.0}, {"titol": "Validació acreditada compliment DNSH - Convocatòria Espacio de Datos", "hores": 2.0}]}, {"codi": "UID-BENESTAR", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UID", "hores": 15.17, "reg": 17, "persones": 6, "pct_global": 0.52, "contributors": [{"persona": "Anna Bernat", "unitat": "UID", "hores": 6.0, "pct": 39.6}, {"persona": "Júlia Flores", "unitat": "UID", "hores": 5.25, "pct": 34.6}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 1.42, "pct": 9.4}, {"persona": "Mireia Romero", "unitat": "GIC", "hores": 1.0, "pct": 6.6}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 0.75, "pct": 4.9}, {"persona": "silvia Ecua", "unitat": "GIC", "hores": 0.75, "pct": 4.9}], "exemples": [{"titol": "Servei d'Orientació Psicològica", "hores": 3.0}, {"titol": "Marta Musté", "hores": 2.5}, {"titol": "SM-DREU", "hores": 2.0}, {"titol": "Anna / Júlia Informes SOP", "hores": 1.5}]}, {"codi": "GIC-PT.CARELAB", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 14.68, "reg": 21, "persones": 7, "pct_global": 0.51, "contributors": [{"persona": "Pol Sabaté", "unitat": "GIC", "hores": 7.17, "pct": 48.8}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 1.84, "pct": 12.5}, {"persona": "Eva Vendrell", "unitat": "GIC", "hores": 1.75, "pct": 11.9}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 1.42, "pct": 9.7}, {"persona": "silvia Ecua", "unitat": "GIC", "hores": 1.0, "pct": 6.8}, {"persona": "Júlia Flores", "unitat": "UID", "hores": 0.75, "pct": 5.1}, {"persona": "Xavi Ortega", "unitat": "CCD", "hores": 0.75, "pct": 5.1}], "exemples": [{"titol": "(Online) Projecte livingLab voluntariat / ecology of care UPC", "hores": 4.5}, {"titol": "Seguiment voluntariat", "hores": 3.0}, {"titol": "Ofertes voluntariat", "hores": 2.0}, {"titol": "Voluntariat FNB", "hores": 2.0}]}, {"codi": "GIC-XARXES-NAC", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 12.17, "reg": 9, "persones": 4, "pct_global": 0.42, "contributors": [{"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 7.17, "pct": 58.9}, {"persona": "Anna Bernat", "unitat": "UID", "hores": 2.0, "pct": 16.4}, {"persona": "Mireia de Mingo", "unitat": "GIC", "hores": 1.5, "pct": 12.3}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 1.5, "pct": 12.3}], "exemples": [{"titol": "Reunión UPC-UPV ", "hores": 3.0}, {"titol": "Sesión UPV-EHU role playing (+UPC)", "hores": 2.83}, {"titol": "Mesa Redonda ENARSU ", "hores": 2.08}, {"titol": "(Anna B.)(Presencial) CIC - Comissió de Compromís Social i Comunitari", "hores": 2.0}]}, {"codi": "USIS-SOST.AC", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 11.58, "reg": 5, "persones": 3, "pct_global": 0.4, "contributors": [{"persona": "Anna Martínez Prats", "unitat": "GIC", "hores": 6.5, "pct": 56.1}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 3.5, "pct": 30.2}, {"persona": "Mireia de Mingo", "unitat": "GIC", "hores": 1.58, "pct": 13.6}], "exemples": [{"titol": "Curs Mobility for Elderly", "hores": 5.0}, {"titol": "CO2 OCCC", "hores": 2.5}, {"titol": "Acord voluntaris - Fitxes tècniques", "hores": 1.58}, {"titol": "Jornada 1: mesures de reducció d'emissions - Programa d'acords voluntaris", "hores": 1.5}]}, {"codi": "GIC-PT.PROU-PAE", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 10.42, "reg": 12, "persones": 4, "pct_global": 0.36, "contributors": [{"persona": "Pere Losantos", "unitat": "GIC", "hores": 5.75, "pct": 55.2}, {"persona": "Júlia Flores", "unitat": "UID", "hores": 2.5, "pct": 24.0}, {"persona": "Anna Bernat", "unitat": "UID", "hores": 1.5, "pct": 14.4}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 0.67, "pct": 6.4}], "exemples": [{"titol": "PAE PROU 3a sessió", "hores": 3.0}, {"titol": "Repte Prou Telecos", "hores": 2.0}, {"titol": "PAE TElecos sensors ambientals 2026-27", "hores": 1.5}, {"titol": " Casos PROU Anna / Aina", "hores": 1.0}]}, {"codi": "GIC-PT.LTIEC", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 6.68, "reg": 8, "persones": 5, "pct_global": 0.23, "contributors": [{"persona": "Eva Vendrell", "unitat": "GIC", "hores": 2.67, "pct": 40.0}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 1.67, "pct": 25.0}, {"persona": "Pol Sabaté", "unitat": "GIC", "hores": 1.0, "pct": 15.0}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 0.67, "pct": 10.0}, {"persona": "Júlia Flores", "unitat": "UID", "hores": 0.67, "pct": 10.0}], "exemples": [{"titol": "[online] Projecte La teva idea és ciència", "hores": 2.68}, {"titol": "Kaoutar / Eva Web Projecte La teva idea és ciència", "hores": 2.0}, {"titol": "LTIEC. UPC-ISocial coordinació", "hores": 2.0}]}, {"codi": "UM-PROJECTE-FRAU", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UM", "hores": 4.5, "reg": 4, "persones": 2, "pct_global": 0.16, "contributors": [{"persona": "Jèssica Ahaik", "unitat": "UM", "hores": 2.5, "pct": 55.6}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 2.0, "pct": 44.4}], "exemples": [{"titol": "Reunió presencial Frau acadèmic i integritat acadèmica", "hores": 2.0}, {"titol": "Frau acadèmic ", "hores": 1.5}, {"titol": "Reunió de treball Frau acadèmic ", "hores": 1.0}]}, {"codi": "GIC-PT.IDG", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 4.18, "reg": 7, "persones": 1, "pct_global": 0.14, "contributors": [{"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 4.18, "pct": 100.0}], "exemples": [{"titol": "Comitè Ètica UPC - Estudi IDG", "hores": 1.0}, {"titol": "Seminaire IDG avril BCN", "hores": 0.75}, {"titol": "Devolución IDG Workshop UPC/Boris", "hores": 0.67}, {"titol": "IDG seminar", "hores": 0.67}]}, {"codi": "UM-FORMACIO", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "UM", "hores": 4.0, "reg": 2, "persones": 1, "pct_global": 0.14, "contributors": [{"persona": "Jèssica Ahaik", "unitat": "UM", "hores": 4.0, "pct": 100.0}], "exemples": [{"titol": "Revisar formació mentors ", "hores": 2.0}, {"titol": "Revisar formació mentors + dinàmiques ", "hores": 2.0}]}, {"codi": "GIC-PT.8M", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 4.0, "reg": 4, "persones": 3, "pct_global": 0.14, "contributors": [{"persona": "Anna Bernat", "unitat": "UID", "hores": 2.0, "pct": 50.0}, {"persona": "Dídac Ferrer", "unitat": "GIC", "hores": 1.0, "pct": 25.0}, {"persona": "Júlia Flores", "unitat": "UID", "hores": 1.0, "pct": 25.0}], "exemples": [{"titol": "8M", "hores": 2.0}, {"titol": "Reunió presencial acte institucional 8M UPC- a la FIB", "hores": 2.0}]}, {"codi": "USIS-3ABOLA.RANQUINGS", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "USIS", "hores": 2.66, "reg": 4, "persones": 2, "pct_global": 0.09, "contributors": [{"persona": "Mireia de Mingo", "unitat": "GIC", "hores": 1.33, "pct": 50.0}, {"persona": "Pere Losantos", "unitat": "GIC", "hores": 1.33, "pct": 50.0}], "exemples": [{"titol": "Rànquing CYD 2027 (anticipació) + Premis salut", "hores": 1.66}, {"titol": "Enquesta INE", "hores": 1.0}]}, {"codi": "GIC-XARXES-INT", "bloc": "Processos d'Unitat (PU)", "unitat_desti": "GIC (Transversal)", "hores": 1.5, "reg": 1, "persones": 1, "pct_global": 0.05, "contributors": [{"persona": "Mireia de Mingo", "unitat": "GIC", "hores": 1.5, "pct": 100.0}], "exemples": [{"titol": "Visita UPC Cíntia Raquel Ferraz (UNICAMP)", "hores": 1.5}]}, {"codi": "GIC-PT.LAB-ESTUDIANTS", "bloc": "Projectes Transversals (PT)", "unitat_desti": "Projectes Transversals (PT)", "hores": 1.0, "reg": 1, "persones": 1, "pct_global": 0.03, "contributors": [{"persona": "Pol Sabaté", "unitat": "GIC", "hores": 1.0, "pct": 100.0}], "exemples": [{"titol": "Reunió Student Lab - Calendari 12 mesos 12 causes", "hores": 1.0}]}]};
+
+const UNIT_KEYS = [
+  'GIC (Transversal)',
+  'USIS',
+  'UID',
+  'CCD',
+  'UM',
+  'Projectes Transversals (PT)',
+  'Sindical i Formació',
+  'Pendent de classificar'
+];
+
+const UNIT_COLORS = {
+  'GIC (Transversal)': '#1B4965',
+  'USIS': '#2A9D8F',
+  'UID': '#E76F51',
+  'CCD': '#457B9D',
+  'UM': '#6D597A',
+  'Projectes Transversals (PT)': '#0284C7',
+  'Sindical i Formació': '#D97706',
+  'Pendent de classificar': '#94A3B8'
+};
+
+let selectedPerson = DATA.people[0].persona;
+let unitSortCol = 'total_imputable';
+let unitSortAsc = false;
+
+function fmtH(v) {
+  if (!v || v === 0) return '—';
+  return v.toLocaleString('ca-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' h';
+}
+
+function fmtNum(v) {
+  return v.toLocaleString('ca-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function fmtPct(v) {
+  if (!v || v === 0) return '—';
+  return v.toLocaleString('ca-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+}
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.section-panel').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function jumpToPerson(name) {
+  selectedPerson = name;
+  const tab2Btn = document.querySelectorAll('.tab-btn')[1];
+  switchTab('tab-projectes', tab2Btn);
+  renderPersonSelector();
+  renderPersonDetail();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function getFilteredActivePeople() {
+  const uFilter = document.getElementById('filter-unit').value;
+  return DATA.people.filter(p => !p.exclos && (uFilter === 'ALL' || p.unitat_base === uFilter));
+}
+
+function renderTab1() {
+  const people = getFilteredActivePeople();
+  const showPct = document.getElementById('toggle-pct').checked;
+  const maxH = Math.max(...people.map(p => p.total_imputable), 1);
+
+  // Stacked bars
+  const container = document.getElementById('chart-person-units');
+  container.innerHTML = '';
+
+  people.forEach(p => {
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+
+    let segsHtml = '';
+    UNIT_KEYS.forEach(uk => {
+      const h = (p.unitats[uk] && p.unitats[uk].hores) ? p.unitats[uk].hores : 0;
+      if (h > 0) {
+        const widthPct = showPct ? (h / p.total_imputable * 100) : (h / maxH * 100);
+        const relPct = (h / p.total_imputable * 100);
+        const label = relPct >= 8 ? (showPct ? relPct.toFixed(0) + '%' : h.toFixed(0) + 'h') : '';
+        segsHtml += `<div class="seg" style="width:${widthPct.toFixed(2)}%; background:${UNIT_COLORS[uk]};" title="${p.persona} · ${uk}: ${fmtNum(h)} h (${relPct.toFixed(1)}%)">${label}</div>`;
+      }
+    });
+
+    row.innerHTML = `
+      <div class="person-info">
+        <span class="person-name" onclick="jumpToPerson('${p.persona}')">${p.persona}</span>
+        <span class="person-meta">Base: ${p.unitat_base} · ${p.codis.length} codis</span>
+      </div>
+      <div class="stacked-track">${segsHtml}</div>
+      <div class="bar-total">${fmtNum(p.total_imputable)} h</div>
+    `;
+    container.appendChild(row);
+  });
+
+  // Sortable Table
+  const sorted = [...people].sort((a, b) => {
+    let va, vb;
+    if (unitSortCol === 'persona' || unitSortCol === 'unitat_base') {
+      va = a[unitSortCol]; vb = b[unitSortCol];
+      return unitSortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+    } else if (unitSortCol === 'total_imputable') {
+      va = a.total_imputable; vb = b.total_imputable;
+    } else {
+      va = (a.unitats[unitSortCol] && a.unitats[unitSortCol].hores) || 0;
+      vb = (b.unitats[unitSortCol] && b.unitats[unitSortCol].hores) || 0;
+    }
+    return unitSortAsc ? va - vb : vb - va;
+  });
+
+  const tbody = document.getElementById('tbody-person-units');
+  tbody.innerHTML = '';
+  const sums = { total_imputable: 0 };
+  UNIT_KEYS.forEach(k => sums[k] = 0);
+
+  sorted.forEach(p => {
+    sums.total_imputable += p.total_imputable;
+    let cells = `
+      <td><a href="javascript:void(0)" onclick="jumpToPerson('${p.persona}')" style="color:var(--primary);font-weight:700;text-decoration:none;">${p.persona}</a></td>
+      <td><span class="pill pill-unit">${p.unitat_base}</span></td>
+    `;
+    UNIT_KEYS.forEach(uk => {
+      const h = (p.unitats[uk] && p.unitats[uk].hores) || 0;
+      sums[uk] += h;
+      const valStr = showPct ? (h > 0 ? fmtPct(h / p.total_imputable * 100) : '—') : fmtH(h);
+      cells += `<td class="num">${valStr}</td>`;
+    });
+    cells += `<td class="num"><strong>${fmtNum(p.total_imputable)} h</strong></td>`;
+    const tr = document.createElement('tr');
+    tr.innerHTML = cells;
+    tbody.appendChild(tr);
+  });
+
+  // Total row
+  let totCells = `<td colspan="2">TOTAL SELECCIÓ (${sorted.length} persones)</td>`;
+  UNIT_KEYS.forEach(uk => {
+    const valStr = showPct && sums.total_imputable > 0 ? fmtPct(sums[uk] / sums.total_imputable * 100) : fmtH(sums[uk]);
+    totCells += `<td class="num">${valStr}</td>`;
+  });
+  totCells += `<td class="num">${fmtNum(sums.total_imputable)} h</td>`;
+  const trTot = document.createElement('tr');
+  trTot.className = 'total-row';
+  trTot.innerHTML = totCells;
+  tbody.appendChild(trTot);
+}
+
+function sortUnitTable(col) {
+  if (unitSortCol === col) {
+    unitSortAsc = !unitSortAsc;
+  } else {
+    unitSortCol = col;
+    unitSortAsc = (col === 'persona' || col === 'unitat_base');
+  }
+  renderTab1();
+}
+
+function renderPersonSelector() {
+  const query = (document.getElementById('search-person').value || '').toLowerCase();
+  const people = getFilteredActivePeople().filter(p => p.persona.toLowerCase().includes(query));
+  const box = document.getElementById('person-selector-list');
+  box.innerHTML = '';
+
+  if (people.length > 0 && !people.some(p => p.persona === selectedPerson)) {
+    selectedPerson = people[0].persona;
+  }
+
+  people.forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'person-item' + (p.persona === selectedPerson ? ' selected' : '');
+    div.onclick = () => {
+      selectedPerson = p.persona;
+      renderPersonSelector();
+      renderPersonDetail();
+    };
+    div.innerHTML = `
+      <div>
+        <div style="font-weight:700;font-size:0.9rem;">${p.persona}</div>
+        <div style="font-size:0.76rem;color:#64748B;">${p.unitat_base} · ${p.codis.length} projectes/processos</div>
+      </div>
+      <div style="font-weight:700;font-size:0.86rem;color:#1B4965;">${fmtNum(p.total_imputable)} h</div>
+    `;
+    box.appendChild(div);
+  });
+}
+
+function renderPersonDetail() {
+  const p = DATA.people.find(x => x.persona === selectedPerson) || DATA.people[0];
+  const pane = document.getElementById('person-detail-pane');
+
+  const puH = (p.blocs["Processos d'Unitat (PU)"] && p.blocs["Processos d'Unitat (PU)"].hores) || 0;
+  const ptH = (p.blocs["Projectes Transversals (PT)"] && p.blocs["Projectes Transversals (PT)"].hores) || 0;
+  const sfH = (p.blocs["Sindical i Formació"] && p.blocs["Sindical i Formació"].hores) || 0;
+  const peH = (p.blocs["Pendent de classificar"] && p.blocs["Pendent de classificar"].hores) || 0;
+
+  // Unit summary pills
+  let unitBadges = '';
+  Object.entries(p.unitats)
+    .sort((a, b) => b[1].hores - a[1].hores)
+    .forEach(([u, obj]) => {
+      const pct = (obj.hores / p.total_imputable * 100).toFixed(1);
+      unitBadges += `<span style="display:inline-flex;align-items:center;gap:6px;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:6px;padding:5px 10px;font-size:0.82rem;">
+        <span class="dot" style="background:${UNIT_COLORS[u] || '#64748B'}"></span>
+        <strong>${u}:</strong> ${fmtNum(obj.hores)} h (${pct}%)
+      </span>`;
+    });
+
+  let rowsHtml = '';
+  p.codis.forEach((c, idx) => {
+    let blocPill = 'pill-pu';
+    if (c.bloc === 'Projectes Transversals (PT)') blocPill = 'pill-pt';
+    else if (c.bloc === 'Sindical i Formació') blocPill = 'pill-sind';
+    else if (c.bloc === 'Pendent de classificar') blocPill = 'pill-pend';
+
+    const exHtml = c.exemples.map(e => `<li>${e.titol} <strong>(${fmtNum(e.hores)} h)</strong></li>`).join('');
+
+    rowsHtml += `
+      <tr>
+        <td class="num" style="color:#64748B;">${idx + 1}</td>
+        <td>
+          <span class="code-badge">${c.codi}</span>
+          <ul class="sample-list">${exHtml}</ul>
+        </td>
+        <td><span class="pill ${blocPill}">${c.bloc === "Processos d'Unitat (PU)" ? 'PU' : (c.bloc === 'Projectes Transversals (PT)' ? 'PT' : c.bloc)}</span></td>
+        <td>${c.unitat_desti}</td>
+        <td class="num"><strong>${fmtNum(c.hores)} h</strong></td>
+        <td class="num">${fmtPct(c.pct)}</td>
+        <td class="num">${c.reg}</td>
+      </tr>
+    `;
+  });
+
+  pane.innerHTML = `
+    <div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:8px;padding:16px;margin-bottom:16px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+        <div>
+          <h3 style="margin:0;font-size:1.2rem;color:#0F172A;">${p.persona} <span class="pill pill-unit" style="vertical-align:middle;margin-left:6px;">Base: ${p.unitat_base}</span></h3>
+          <div style="font-size:0.82rem;color:#475569;margin-top:2px;">Estat calendari: ${p.estat} · Classificat: <strong>${p.pct_classificat}%</strong></div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:1.35rem;font-weight:800;color:#1B4965;">${fmtNum(p.total_imputable)} h imputables</div>
+          <div style="font-size:0.8rem;color:#475569;">PU: <strong>${fmtNum(puH)} h</strong> (${(puH/p.total_imputable*100).toFixed(1)}%) · PT: <strong>${fmtNum(ptH)} h</strong> (${(ptH/p.total_imputable*100).toFixed(1)}%)</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">${unitBadges}</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">#</th>
+            <th>Projecte / Procés i Activitats Principals</th>
+            <th>Bloc</th>
+            <th>Unitat Destí</th>
+            <th class="num">Hores</th>
+            <th class="num">% Persona</th>
+            <th class="num">Cites</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderTab3() {
+  const people = getFilteredActivePeople();
+  const showPct = document.getElementById('toggle-pct').checked;
+  const maxH = Math.max(...people.map(p => p.total_imputable), 1);
+
+  const subKeys = [
+    { key: 'PU · Operatiu', color: '#1B4965' },
+    { key: 'PU · Gestió', color: '#60A5FA' },
+    { key: 'Projectes Transversals (PT)', color: '#0284C7' },
+    { key: 'Sindical i Formació', color: '#D97706' },
+    { key: 'Pendent de classificar', color: '#94A3B8' }
+  ];
+
+  const container = document.getElementById('chart-person-pu-pt');
+  container.innerHTML = '';
+
+  const tbody = document.getElementById('tbody-person-pu-pt');
+  tbody.innerHTML = '';
+
+  let totOp = 0, totGest = 0, totPU = 0, totPT = 0, totSF = 0, totPend = 0, totAll = 0;
+
+  people.forEach(p => {
+    const opH = (p.subblocs['PU · Operatiu'] && p.subblocs['PU · Operatiu'].hores) || 0;
+    const gestH = (p.subblocs['PU · Gestió'] && p.subblocs['PU · Gestió'].hores) || 0;
+    const puH = opH + gestH;
+    const ptH = (p.blocs['Projectes Transversals (PT)'] && p.blocs['Projectes Transversals (PT)'].hores) || 0;
+    const sfH = (p.blocs['Sindical i Formació'] && p.blocs['Sindical i Formació'].hores) || 0;
+    const pendH = (p.blocs['Pendent de classificar'] && p.blocs['Pendent de classificar'].hores) || 0;
+
+    totOp += opH; totGest += gestH; totPU += puH; totPT += ptH; totSF += sfH; totPend += pendH; totAll += p.total_imputable;
+
+    let segsHtml = '';
+    subKeys.forEach(sk => {
+      const h = (p.subblocs[sk.key] && p.subblocs[sk.key].hores) || 0;
+      if (h > 0) {
+        const w = showPct ? (h / p.total_imputable * 100) : (h / maxH * 100);
+        const rel = (h / p.total_imputable * 100);
+        const lbl = rel >= 8 ? (showPct ? rel.toFixed(0) + '%' : h.toFixed(0) + 'h') : '';
+        segsHtml += `<div class="seg" style="width:${w.toFixed(2)}%; background:${sk.color};" title="${p.persona} · ${sk.key}: ${fmtNum(h)} h (${rel.toFixed(1)}%)">${lbl}</div>`;
+      }
+    });
+
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML = `
+      <div class="person-info">
+        <span class="person-name" onclick="jumpToPerson('${p.persona}')">${p.persona}</span>
+        <span class="person-meta">PU: ${(puH/p.total_imputable*100).toFixed(0)}% · PT: ${(ptH/p.total_imputable*100).toFixed(0)}%</span>
+      </div>
+      <div class="stacked-track">${segsHtml}</div>
+      <div class="bar-total">${fmtNum(p.total_imputable)} h</div>
+    `;
+    container.appendChild(row);
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><a href="javascript:void(0)" onclick="jumpToPerson('${p.persona}')" style="color:var(--primary);font-weight:700;text-decoration:none;">${p.persona}</a></td>
+      <td><span class="pill pill-unit">${p.unitat_base}</span></td>
+      <td class="num">${fmtH(opH)}</td>
+      <td class="num">${fmtH(gestH)}</td>
+      <td class="num"><strong>${fmtH(puH)}</strong></td>
+      <td class="num"><span class="pill pill-pu">${(puH/p.total_imputable*100).toFixed(1)}%</span></td>
+      <td class="num"><strong>${fmtH(ptH)}</strong></td>
+      <td class="num"><span class="pill pill-pt">${(ptH/p.total_imputable*100).toFixed(1)}%</span></td>
+      <td class="num">${fmtH(sfH)}</td>
+      <td class="num">${fmtH(pendH)}</td>
+      <td class="num"><strong>${fmtNum(p.total_imputable)} h</strong></td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  const trTot = document.createElement('tr');
+  trTot.className = 'total-row';
+  trTot.innerHTML = `
+    <td colspan="2">TOTAL SELECCIÓ (${people.length} persones)</td>
+    <td class="num">${fmtH(totOp)}</td>
+    <td class="num">${fmtH(totGest)}</td>
+    <td class="num">${fmtH(totPU)}</td>
+    <td class="num">${totAll > 0 ? (totPU/totAll*100).toFixed(1) + '%' : '—'}</td>
+    <td class="num">${fmtH(totPT)}</td>
+    <td class="num">${totAll > 0 ? (totPT/totAll*100).toFixed(1) + '%' : '—'}</td>
+    <td class="num">${fmtH(totSF)}</td>
+    <td class="num">${fmtH(totPend)}</td>
+    <td class="num">${fmtNum(totAll)} h</td>
+  `;
+  tbody.appendChild(trTot);
+}
+
+function renderCatalog() {
+  const bFilter = document.getElementById('cat-filter-bloc').value;
+  const uFilter = document.getElementById('cat-filter-unit').value;
+  const q = (document.getElementById('cat-search').value || '').toLowerCase();
+
+  const filtered = DATA.projects.filter(pr => {
+    if (bFilter !== 'ALL' && pr.bloc !== bFilter) return false;
+    if (uFilter !== 'ALL' && pr.unitat_desti !== uFilter) return false;
+    if (q) {
+      const matchCode = pr.codi.toLowerCase().includes(q);
+      const matchPerson = pr.contributors.some(c => c.persona.toLowerCase().includes(q));
+      if (!matchCode && !matchPerson) return false;
+    }
+    return true;
+  });
+
+  const tbody = document.getElementById('tbody-catalog');
+  tbody.innerHTML = '';
+
+  filtered.forEach(pr => {
+    let blocPill = 'pill-pu';
+    if (pr.bloc === 'Projectes Transversals (PT)') blocPill = 'pill-pt';
+    else if (pr.bloc === 'Sindical i Formació') blocPill = 'pill-sind';
+    else if (pr.bloc === 'Pendent de classificar') blocPill = 'pill-pend';
+
+    const contribHtml = pr.contributors.map(c =>
+      `<span style="display:inline-block;background:#F1F5F9;border:1px solid #CBD5E1;border-radius:4px;padding:1px 6px;margin:2px 4px 2px 0;font-size:0.78rem;">
+        <a href="javascript:void(0)" onclick="jumpToPerson('${c.persona}')" style="color:#0F172A;font-weight:600;text-decoration:none;">${c.persona}</a>: ${fmtNum(c.hores)}h (${c.pct}%)
+      </span>`
+    ).join('');
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><span class="code-badge">${pr.codi}</span></td>
+      <td><span class="pill ${blocPill}">${pr.bloc === "Processos d'Unitat (PU)" ? 'PU' : (pr.bloc === 'Projectes Transversals (PT)' ? 'PT' : pr.bloc)}</span></td>
+      <td>${pr.unitat_desti}</td>
+      <td class="num"><strong>${fmtNum(pr.hores)} h</strong></td>
+      <td class="num">${pr.pct_global.toFixed(1)}%</td>
+      <td class="num">${pr.reg}</td>
+      <td>${contribHtml}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderAll() {
+  renderTab1();
+  renderPersonSelector();
+  renderPersonDetail();
+  renderTab3();
+  renderCatalog();
+}
+
+renderAll();
+</script>
+</body>
+</html>
